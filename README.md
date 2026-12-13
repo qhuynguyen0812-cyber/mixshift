@@ -1,2 +1,42 @@
-# mixshift
-Explore Simpson’s paradox by comparing bus timetables. An offline statistics lesson in English and Vietnamese.
+# Mixshift
+
+**A bus arrives on time more often in both parts of the day. How can it lose the month?**
+
+Open `index.html` in a modern browser. Choose **Tiếng Việt** for Vietnamese. No sign-in, downloads of dependencies, internet service, keys or telemetry are needed. All data are invented for this lesson.
+
+![Two bus lines arrive at Central Station with different monthly totals](images/commute.png)
+
+## One question, two possible timetables
+
+A commuter sees two percentages on a board. A ran on time on 67 of 100 trips, B on 82 of 100. Which performed better in rush hour?
+
+1. Make a prediction. When the split is revealed, compare the denominators before you compare the rates.
+2. Select **Can the same totals tell another story?** Swap six of B’s late peak trips with six on-time off-peak trips. Nothing on the original board changes, yet the rush-hour winner changes. The missing information really matters.
+3. Match the schedules. Try the extremes, then move the slider with the arrow keys. A shared 50% rush-hour share gives A 77.5% and B 70%.
+4. Transfer the reasoning to quizzes, parcel sorting and printers. Each set contains a reversal, a control and a tie. Incorrect responses can be corrected without overwriting the first attempt. Print the result before leaving the page.
+
+## Why the rates cross
+
+| Line | Rush hour | Off-peak | Overall |
+| --- | --- | --- | --- |
+| A | 48/80 = 60% | 19/20 = 95% | 67/100 |
+| B | 10/20 = 50% | 72/80 = 90% | 82/100 |
+
+These figures answer different questions. B had the higher historical total. A had the higher rate in both time slots, an example of Simpson’s paradox. With a shared rush-hour fraction *p*, the expected difference in percentage points is
+
+    A − B = (60 − 50)p + (95 − 90)(1 − p) = 5 + 5p
+
+The endpoints bound every intermediate difference. This comparison holds observed subgroup rates fixed. It does not isolate a causal effect, model crowding or predict tomorrow’s trips.
+
+## Teaching and testing
+
+[Teaching plan, alternative evidence and proposed evaluation](LESSON.md) · [Bản hướng dẫn tiếng Việt](LOPHOC.md)
+
+- Run `node --test check.cjs` with Node 22 or newer. The calculation module is independent of the interface. Tests cover all 101 bus mixes, impossible counts, exact comparisons, distinct timetables and an answer key for six new cases.
+- For the classroom version, copy the HTML, CSS and three JS files into the same folder. The program keeps answers only in memory. Reloading clears them.
+- `scene.js` draws the street in SVG. `model.js` uses integer counts and BigInt cross-products for comparisons. `lab.js` handles the bilingual lesson, first attempts, decimal commas and the printable summary.
+- The teacher key is intentionally available. Use this as formative practice, outside high-stakes testing.
+
+## Credits
+
+The lesson uses synthetic trip records and original vector artwork. OpenAI Codex helped design the examples, implement the interface, produce the illustration and tests, and draft the English and Vietnamese text. No AI service runs in the finished lesson. No classroom learning effect has been measured.

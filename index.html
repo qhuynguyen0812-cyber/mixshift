@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Discover Simpson’s paradox on a simulated bus route. Predict, inspect, rebalance and test your reasoning offline.">
+<title>Mixshift · The commuter lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="nav">
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#153934"/><path d="M8 13H18C26 13 20 31 31 31H36" fill="none" stroke="#ffac68" stroke-width="5"/><path d="M8 31H15C24 31 20 13 31 13H36" fill="none" stroke="#9bf6bb" stroke-width="5"/></svg>Mixshift</div>
+    <div class="navtools"><button id="guide"></button><button id="lang"></button><button id="reset"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button></div>
+  </div>
+</header>
+<main>
+  <ol id="steps"></ol>
+  <section id="lesson"></section>
+  <footer><span id="foot"></span><button id="method"></button></footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <form method="dialog"><button id="close">×</button></form><div id="sheetBody"></div>
+</dialog>
+<noscript>Enable JavaScript to run the experiment. No internet connection is required.</noscript>
+<script src="model.js"></script>
+<script src="scene.js"></script>
+<script src="lab.js"></script>
+</html>

@@ -1,0 +1,239 @@
+'use strict'
+const $ = id => document.getElementById(id)
+const {bus,compare,sets} = MixModel
+let vi = navigator.language.startsWith('vi'), page = 0, form = 0, mix = 50
+let guess, firstGuess, split, explanation, marks = [], errors = []
+const t = (en,vn) => vi ? vn : en
+const pct = n => Number(n.toFixed(2)).toLocaleString(vi?'vi-VN':'en-US')+'%'
+const label = key => ({a:'A',b:'B',tie:t('Tie','Bằng nhau'),u:t('Not enough information','Chưa đủ thông tin')})[key]
+const route = k => `<span class="badge ${k}">${k.toUpperCase()}</span>`
+const trip = () => [t('Rush hour','Cao điểm'),t('Off-peak','Thấp điểm')]
+const stageNames = () => [t('Predict','Dự đoán'),t('Inspect','Phân tích'),t('Remix','Thử nghiệm'),t('Apply','Vận dụng')]
+function draw(focus=true) {
+  document.documentElement.lang=vi?'vi':'en'
+  document.title=t('Mixshift · The commuter lab','Mixshift · Phòng học xe buýt')
+  $('lang').textContent=vi?'English':'Tiếng Việt'
+  $('guide').textContent=t('Teacher guide','Giáo viên')
+  $('reset').setAttribute('aria-label',$('reset').title=t('Restart lesson','Học lại từ đầu'))
+  $('close').setAttribute('aria-label',t('Close','Đóng'))
+  $('steps').innerHTML=stageNames().map((n,j)=>`<li ${j===page?'aria-current="step"':''} class="${j<page?'done':''}"><i>${j<page?'✓':j+1}</i>${n}</li>`).join('')
+  $('foot').textContent=t('Simulated data  /  Saved only on this screen','Dữ liệu mô phỏng  /  Chỉ lưu tạm trên trang này')
+  $('method').textContent=t('How the math works','Cách tính')
+  $('lesson').innerHTML=[predict,inspect,remix,apply][page]()
+  if(page===2) updateMix()
+  if(focus){$('title').focus({preventScroll:true}); window.scrollTo(0,0)}
+}
+function head(title,sub) {
+  return `<h1 id="title" tabindex="-1">${title}</h1><p class="intro">${sub}</p>`
+}
+function choice(key,options,pick) {
+  return `<div class="choices">${options.map(([value,name])=>`<button class="option ${pick===value?'chosen':''}" data-item="${key}" data-value="${value}" aria-pressed="${pick===value}"><i></i>${name}</button>`).join('')}</div>`
+}
+const next = (name,enabled=true,action='next')=>`<button type="button" class="primary" data-action="${action}" ${enabled?'':'disabled'}>${name} <span aria-hidden="true">→</span></button>`
+const back = ()=>`<button class="back" data-action="back">← ${t('Back','Quay lại')}</button>`
+function predict(){
+ const c=compare(bus,50)
+ return head(t('Which bus would you take?','Bạn sẽ chọn tuyến xe nào?'),t('Two lines, the same stops. The depot tracked 100 trips on each line last month.','Hai tuyến cùng đi qua các trạm giống nhau. Tháng trước, bến xe ghi nhận 100 chuyến mỗi tuyến.'))+
+ `<div class="grid"><article class="poster">${street()}
+ <div class="board"><div class="eyebrow">${t('Central Station','Bến Trung Tâm')} <span>⟶</span> ${t('Campus','Đại học')}</div>
+ ${['a','b'].map(k=>`<div class="row">${route(k)}<div class="stat"><b>${t('Line ','Tuyến ')+label(k)}</b><small>${c[k].raw}${t(' of 100 on time','/100 chuyến đúng giờ')}</small></div><span class="rate">${pct(c[k].raw)}</span></div>`).join('')}
+ </div></article>
+ <article class="task"><div class="eyebrow">${t('Your prediction','Dự đoán của bạn')}</div>
+ <h2>${t('Which line was more reliable at rush hour?','Tuyến nào đúng giờ hơn vào giờ cao điểm?')}</h2>
+ <p>${t('Use only the totals on the board. You’ll get the full timetable next.','Chỉ dùng số liệu tổng trên bảng. Bạn sẽ xem chi tiết ở bước sau.')}</p>
+ ${choice('guess',[['a',t('Line A','Tuyến A')],['b',t('Line B','Tuyến B')],['u',label('u')]],guess)}
+ ${next(t('Reveal timetable','Xem bảng chi tiết'),!!guess)}
+ </article></div>`
+}
+function table(pair,names,transfer=false){
+ return `<table><caption>${transfer?t('Successes / attempts','Thành công / số lần'):t('On time / total','Đúng giờ / tổng số')}</caption><thead><tr><th scope="col">${transfer?t('Group','Nhóm'):t('Line','Tuyến')}</th>${names.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${pair.map((r,i)=>{
+ const v=MixModel.measure(r,50)
+ return `<tr><th scope="row">${route(i?'b':'a')}</th><td>${r[0]} / ${r[1]}<strong>${pct(v.peak)}</strong></td><td>${r[2]} / ${r[3]}<strong>${pct(v.quiet)}</strong></td></tr>`
+ }).join('')}</tbody></table>`
+}
+function inspect(){
+ const first=guess==='u'?t('Correct. The totals hid the schedule.','Đúng rồi. Tổng số đã che mất lịch chạy.'):guess==='a'?t('A did better, but the totals alone couldn’t prove it.','A đúng giờ hơn, nhưng riêng số tổng chưa chứng minh được điều đó.'):t('B led overall. Look what happens within each time slot.','B dẫn đầu khi gộp chung. Hãy xem riêng từng khung giờ.')
+ return head(t('One month, two stories','Một tháng, hai câu chuyện'),first)+
+ `<div class="grid"><article class="card">${table(bus,trip())}
+ <h3>${t('When each line ran','Lịch chạy từng tuyến')}</h3>
+ ${['a','b'].map(k=>{const n=compare(bus,50)[k].weight;return `<div class="mixbar">${route(k)}<div class="stacks"><b style="width:${n}%">${n}</b><span>${100-n}</span></div></div>`}).join('')}
+ <div class="legend"><span>◼ ${trip()[0]}</span><span>◻ ${trip()[1]}</span></div>
+ <button class="proof" data-action="proof">${t('Can the same totals tell another story?','Cùng số tổng có thể cho kết luận khác?')} ↗</button></article>
+ <article class="task"><div class="eyebrow">${t('Across 100 trips','Trong 100 chuyến')}</div>
+ <h2>${t('How can B win overall?','Vì sao B dẫn đầu khi gộp chung?')}</h2>
+ <p>${t('A leads at rush hour (60% vs 50%) and off-peak (95% vs 90%). Yet B wins 82% to 67% across all trips.','A hơn vào cả giờ cao điểm (60% so với 50%) và thấp điểm (95% so với 90%). Gộp lại, B hơn với 82% so với 67%.')}</p>
+ ${choice('split',[['more',t('B ran more trips in total.','Tổng số chuyến của B lớn hơn.')],['mix',t('B ran more of its trips off-peak.','B chạy nhiều chuyến hơn vào giờ thấp điểm.')],['mean',t('The totals must be wrong.','Chắc số liệu tổng bị sai.')]],split)}
+ <div id="hint" aria-live="polite">${splitHint()}</div>
+ ${next(t('Match the schedules','Thử cùng lịch chạy'),split==='mix')}${back()}</article></div>`
+}
+function splitHint(){
+ return !split?'':split==='mix'?t('Exactly. B ran 80 trips in the easier time slot, A only 20. This reversal is Simpson’s paradox.','Chính xác. B chạy 80 chuyến vào khung giờ thuận lợi hơn, A chỉ có 20. Đây là nghịch lý Simpson.'):split==='more'?t('Add both denominators in each row. Both lines ran 100 trips. Try again.','Cộng hai mẫu số mỗi dòng. Cả hai đều chạy 100 chuyến. Thử lại nhé.'):t('Add the successes. A has 48 + 19 and B has 10 + 72. Look at the bars.','Cộng số chuyến đúng giờ. A có 48 + 19, B có 10 + 72. Hãy xem biểu đồ.')
+}
+function remix(){
+ return head(t('Give both lines the same schedule','Cho hai tuyến cùng lịch chạy'),t('Keep each time slot’s on-time rate fixed. Change how often both lines run at rush hour.','Giữ nguyên tỷ lệ đúng giờ trong từng khung giờ. Thay đổi tỷ trọng chuyến cao điểm của cả hai tuyến.'))+
+ `<div class="grid"><article class="card">
+ <label class="range" for="mix">${t('Rush-hour share','Tỷ trọng cao điểm')} <output id="ratio" for="mix"></output></label>
+ <input type="range" id="mix" min="0" max="100" step="1" value="${mix}">
+ <div class="preset">${[0,20,50,80,100].map(x=>`<button data-pick="${x}">${x}%</button>`).join('')}</div>
+ <div id="rates"></div><div id="diff" role="status"></div>
+ <p class="micro">${t('These are weighted estimates. The schedule was changed on paper only.','Đây là ước tính có trọng số. Lịch chạy chỉ thay đổi trong mô hình.')}</p></article>
+ <article class="task"><div class="eyebrow">${t('Test a claim','Kiểm tra giả thuyết')}</div>
+ <h2>${t('Can B ever lead on a shared schedule?','B có thể hơn khi cùng lịch chạy không?')}</h2>
+ <p>${t('Try both ends of the slider. Find a reason that works for every mix.','Thử hai đầu thanh trượt. Tìm lý do đúng với mọi tỷ trọng.')}</p>
+ ${choice('explanation',[['some',t('Yes, if most trips are off-peak.','Có, nếu phần lớn chuyến là thấp điểm.')],['one',t('No, because A leads at 50%.','Không, vì A hơn khi tỷ trọng là 50%.')],['all',t('No, A leads in both time slots.','Không, A hơn trong cả hai khung giờ.')]],explanation)}
+ <div id="hint" aria-live="polite">${mixHint()}</div>
+ ${next(t('Try a new example','Thử tình huống mới'),explanation==='all')}${back()}</article></div>`
+}
+function mixHint(){
+ return !explanation?'':explanation==='all'?t('Right. A’s lead is a weighted average of 5 and 10 percentage points, so it stays positive.','Đúng. Khoảng cách là trung bình có trọng số của 5 và 10 điểm phần trăm nên luôn dương.'):explanation==='some'?t('At 0% rush hour, A scores 95% and B scores 90%. Try again.','Khi không chạy cao điểm, A đạt 95% và B đạt 90%. Thử lại nhé.'):t('One setting cannot prove all the others. What is true at both ends?','Một tỷ trọng chưa chứng minh được mọi trường hợp. Hai đầu thanh có điểm chung gì?')
+}
+function updateMix(){
+ const c=compare(bus,mix)
+ $('ratio').textContent=pct(mix)
+ $('mix').value=mix
+ $('mix').setAttribute('aria-valuetext',pct(mix)+' '+trip()[0])
+ $('rates').innerHTML=['a','b'].map(k=>`<div class="weighted"><div>${route(k)} <strong>${pct(c[k].matched)}</strong></div>
+ <div class="bar ${k}"><b style="width:${c[k].matched}%"></b></div>
+ <small>${pct(mix)} × ${pct(c[k].peak)} + ${pct(100-mix)} × ${pct(c[k].quiet)}</small></div>`).join('')
+ $('diff').textContent=t('A leads by ','A hơn ')+pct(c.gap).slice(0,-1)+t(' percentage points',' điểm phần trăm')
+ document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.pick)===mix))
+}
+function scenario(key) {
+  return {
+    quiz:[t('Quiz scores','Điểm bài tập'),t('Two classes attempted different questions. Compare their success rates.','Hai lớp làm các câu hỏi khác nhau. So sánh tỷ lệ trả lời đúng.'),t('Hard','Khó'),t('Easy','Dễ')],
+    sort:[t('Parcel sorting','Phân loại hàng'),t('Two sorting teams handle different parcels. Compare their accuracy.','Hai nhóm phân loại các kiện khác nhau. So sánh tỷ lệ phân loại đúng.'),t('Bulky','Cồng kềnh'),t('Small','Nhỏ')],
+    print:[t('Print jobs','In tài liệu'),t('Two printers handle different files. Compare their success rates.','Hai máy in xử lý các tệp khác nhau. So sánh tỷ lệ in thành công.'),t('Photos','Ảnh'),t('Text','Văn bản')]
+  }[key]
+}
+function recordTable(){
+ return `<table class="summary"><caption>${t('First attempts · version ','Lần đầu trả lời · bộ ')}${form+1}</caption>
+ <thead><tr><th>${t('Case','Bài')}</th><th>${t('Yours','Bạn tính')}</th><th>${t('Expected','Đáp án')}</th></tr></thead>
+ <tbody>${marks.map((entry,i)=>{
+ const item=sets[form][i], c=compare(item.pair,item.share)
+ return `<tr><th>${entry.ok?'✓':'×'} ${scenario(item.context)[0]}</th><td>${pct(entry.a)}<br>${pct(entry.b)}</td><td>${pct(c.a.matched)}<br>${pct(c.b.matched)}</td></tr>`
+ }).join('')}</tbody></table>`
+}
+let itemIndex=0, unlocked=false
+function apply(){
+ if (itemIndex===3){
+  const score=marks.filter(m=>m.ok).length
+  return head(t('Your field notes','Ghi chép của bạn'),t('Each row shows A first and B second. A case earns one point when both rates are right on the first try.','Mỗi dòng ghi A trước, B sau. Mỗi bài được một điểm nếu cả hai tỷ lệ đều đúng ở lần đầu.'))+
+  `<div class="grid"><article class="card"><h2>${score} / 3 · ${t('Transfer check','Bài vận dụng')}</h2>${recordTable()}
+  <p>${t('Initial prediction','Dự đoán ban đầu')} · ${label(firstGuess)}</p>
+  <p>${t('Steps revisited','Bước cần thử lại')} · ${errors.length?[...new Set(errors)].map(e=>e==='split'?stageNames()[1]:stageNames()[2]).join(', '):t('None','Không')}</p>
+  </article><article class="task"><div class="eyebrow">${t('Take it further','Suy nghĩ thêm')}</div>
+  <h2>${t('What do the totals hide?','Tổng số đã che điều gì?')}</h2>
+  <p>${t('Before comparing two rates, check which groups are in the denominators. Use the actual mix for a historical total and a shared mix for a matched comparison.','Trước khi so tỷ lệ, hãy xem các nhóm trong mẫu số. Dùng cơ cấu thực tế để mô tả quá khứ và cơ cấu chung để so sánh cùng điều kiện.')}</p>
+  <p>${t('Can we claim the bus line caused the difference? What else might matter?','Có thể kết luận tuyến xe là nguyên nhân tạo ra khác biệt không? Còn yếu tố nào khác?')}</p>
+  ${next(t('Print results','In kết quả'),true,'print')}
+  <button class="back" data-action="again">${t('Try the other set','Thử bộ bài còn lại')}</button></article></div>`
+ }
+ const item=sets[form][itemIndex],s=scenario(item.context),q=item.share
+ return head(s[0],s[1])+`<div class="grid"><article class="card">${table(item.pair,s.slice(2),true)}
+ <h3>${t('Target mix for both groups','Cơ cấu chung cho hai nhóm')}</h3><div class="stacks target"><b style="width:${q}%">${pct(q)}</b><span>${pct(100-q)}</span></div>
+ <div class="legend"><span>◼ ${s[2]}</span><span>◻ ${s[3]}</span></div>
+ </article><article class="task">
+ <div class="eyebrow">${t('Check ','Bài ')}${itemIndex+1} / 3 · ${t('Set ','Bộ ')}${form+1}</div>
+ <h2>${t('What rates would you expect?','Tỷ lệ dự kiến là bao nhiêu?')}</h2>
+ <p>${t('Use the same mix for both. Enter percentages to one decimal place if needed.','Dùng cùng cơ cấu cho cả hai. Điền phần trăm, giữ một chữ số thập phân nếu cần.')}</p>
+ <form id="exercise"><div class="fields">${['a','b'].map(k=>`<label>${label(k)} <input id="answer-${k}" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="?" value="${unlocked?pct(compare(item.pair,q)[k].matched).slice(0,-1):''}" ${unlocked?'readonly':''}> %</label>`).join('')}</div>
+ <div id="hint" role="status">${marks[itemIndex]?feedback(item):''}</div>
+ ${unlocked?next(itemIndex===2?t('See results','Xem kết quả'):t('Next case','Bài kế'),true,'item'):'<button class="primary">'+t('Check my rates','Kiểm tra')+'</button>'}
+ </form>${itemIndex===0&&!marks.length?back():''}</article></div>`
+}
+function feedback(item,current){
+ const c=compare(item.pair,item.share),m=current||marks[itemIndex]
+ if(!unlocked){
+  const k=m.a!==c.a.matched?'a':'b'
+  const avg=m[k]===(c[k].peak+c[k].quiet)/2
+  const raw=m[k]===c[k].raw
+  return t('Check ','Xem lại ')+label(k)+'. '+(raw?t('That matches a historical total.','Đó là số tổng cũ.'):avg?t('A simple average assumes an even split.','Trung bình cộng giả định hai phần bằng nhau.'):t('Weight each column first.','Hãy tính trọng số từng cột.'))+
+   ` ${pct(item.share)} × ${pct(c[k].peak)} + ${pct(100-item.share)} × ${pct(c[k].quiet)}.`
+ }
+ return (m.ok?t('Correct on the first try.','Đúng ngay lần đầu.'):t('Correct after revision.','Đã sửa đúng.'))+' '+t('Original','Ban đầu')+' '+pct(c.a.raw)+' / '+pct(c.b.raw)+'. '+t('Matched','Cùng cơ cấu')+' '+pct(c.a.matched)+' / '+pct(c.b.matched)+' · '+(c.winner==='tie'?label('tie'):label(c.winner)+t(' leads',' cao hơn'))+'.'
+}
+function check(e){
+ e.preventDefault()
+ if(unlocked)return
+ const item=sets[form][itemIndex], c=compare(item.pair,item.share)
+ const result={ok:true}
+ for(const k of ['a','b']){
+  const input=$('answer-'+k), v=input.value.trim().replace(',','.')
+  if(!/^\d{1,3}(\.\d)?$/.test(v)||Number(v)>100){
+   $('hint').textContent=t('Use 0 to 100, with at most one decimal place.','Nhập từ 0 đến 100, tối đa một chữ số thập phân.')
+   input.focus();return
+  }
+  result[k]=Number(v)
+  if(result[k]!==c[k].matched)result.ok=false
+ }
+ if(!marks[itemIndex])marks.push(result)
+ unlocked=result.ok
+ if(unlocked){
+   draw(false)
+   const el=$('hint');el.tabIndex=-1;el.focus()
+ }else{
+  $('hint').textContent=feedback(item,result)
+  $('answer-'+(result.a!==c.a.matched?'a':'b')).select()
+ }
+}
+function panel(title,body){
+ $('sheetBody').innerHTML=`<h2 id="sheetTitle">${title}</h2>`+body
+ $('sheet').showModal()
+}
+function guide(){
+ panel(t('A 10-minute lesson','Bài học 10 phút'),`<h3>${t('Goal · ages 14+','Mục tiêu · từ 14 tuổi')}</h3>
+ <p>${t('Students will distinguish a historical total from a comparison under a shared mix and justify an answer with two weighted rates. They need fractions and percentages.','Người học phân biệt tỷ lệ thực tế với tỷ lệ cùng cơ cấu, rồi dùng hai tỷ lệ có trọng số để giải thích. Cần biết phân số và phần trăm.')}</p>
+ <h3>${t('Before showing the split · 2 min','Trước khi xem chi tiết · 2 phút')}</h3>
+ <p>${t('Ask for a silent prediction. What additional counts would you request? A correct guess without evidence is still a guess.','Yêu cầu từng bạn dự đoán. Cần biết thêm số liệu nào? Đoán đúng mà thiếu bằng chứng vẫn chỉ là đoán.')}</p>
+ <h3>${t('In pairs · 4 min','Theo cặp · 4 phút')}</h3>
+ <p>${t('One student defends B for the observed month. The other defends A for a rider who travels only at peak hours. Swap roles and compare a shared schedule. Ask why testing a single mix is insufficient.','Một bạn bảo vệ B cho tháng đã qua. Bạn kia bảo vệ A cho hành khách chỉ đi giờ cao điểm. Đổi vai và thử cùng lịch. Tại sao chỉ thử một tỷ trọng là chưa đủ?')}</p>
+ <h3>${t('Exit check · 4 min','Đánh giá cuối giờ · 4 phút')}</h3>
+ <p>${t('Use set 1 independently. Print the summary before resetting. Use set 2 another day. Score the explanation separately. Give one point each for naming the unequal mix, justifying the range with both endpoints, and naming a possible confounder such as weather.','Làm bộ 1 độc lập. In kết quả trước khi đặt lại. Hôm khác làm bộ 2. Chấm riêng phần giải thích. Mỗi ý một điểm nếu nêu được cơ cấu khác nhau, chứng minh khoảng chênh bằng hai đầu mút và chỉ ra yếu tố gây nhiễu như thời tiết.')}</p>
+ <details><summary>${t('Teacher answer key','Đáp án cho giáo viên')}</summary>
+ <p>${t('The totals alone are insufficient. A leads by 5 to 10 percentage points on any shared mix.','Tổng số chưa đủ. A luôn hơn từ 5 đến 10 điểm phần trăm khi cùng cơ cấu.')}</p>
+ ${sets.map((set,j)=>`<p>${j+1} · A / B<br>${set.map(i=>{const c=compare(i.pair,i.share);return scenario(i.context)[0]+' '+pct(c.a.matched)+' / '+pct(c.b.matched)}).join('<br>')}</p>`).join('')}
+ </details>`)
+}
+function restart(other=false){
+ if($('sheet').open)$('sheet').close()
+ form=other?1-form:0
+ page=other?3:0
+ if (!other){firstGuess=guess=split=explanation=undefined;mix=50;errors=[]}
+ itemIndex=0;marks=[];unlocked=false;draw()
+}
+$('guide').onclick=guide
+$('lang').onclick=()=>{
+ const vals=['a','b'].map(k=>$('answer-'+k)?.value)
+ vi=!vi;draw(false)
+ if(!unlocked)vals.forEach((v,i)=>{if(v)$('answer-'+(i?'b':'a')).value=v})
+}
+$('reset').onclick=()=>panel(t('Restart the lesson?','Học lại từ đầu?'),'<p>'+t('This clears the answers on this page.','Các câu trả lời trên trang sẽ bị xóa.')+'</p>'+next(t('Restart','Học lại'),true,'reset'))
+$('method').onclick=()=>panel(t('How the math works','Cách tính'),`<p>${t('The raw rate counts every recorded trip once. For A, (48 + 19) ÷ (80 + 20) = 67%.','Tỷ lệ thực tế tính mỗi chuyến đã ghi nhận một lần. Tuyến A có (48 + 19) ÷ (80 + 20) = 67%.')}</p>
+ <p>${t('For a shared rush-hour fraction p, multiply each rush-hour rate by p and each off-peak rate by 1 − p. Add the two products. Example at an even split, 0.5 × 60% + 0.5 × 95% = 77.5%.','Với tỷ trọng cao điểm p, nhân tỷ lệ cao điểm với p và tỷ lệ thấp điểm với 1 − p rồi cộng lại. Khi chia đều, 0,5 × 60% + 0,5 × 95% = 77,5%.')}</p>
+ <p>${t('All counts are invented for this lesson. A matched estimate assumes stable rates within each time slot. It cannot establish causation or guarantee future performance.','Mọi số liệu được tạo để học. Phép so sánh giả định tỷ lệ trong từng khung giờ ổn định. Không thể suy ra quan hệ nhân quả hay bảo đảm kết quả tương lai.')}</p>`)
+document.addEventListener('submit',e=>{if(e.target.id==='exercise')check(e)})
+document.addEventListener('input',e=>{if(e.target.id==='mix'){mix=+e.target.value;updateMix()}})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const {item,value,action,pick}=b.dataset
+ if(pick!=null){mix=Number(pick);updateMix();return}
+ if(item){
+  if(item==='guess')guess=value
+  if(item==='split')split=value
+  if(item==='explanation')explanation=value
+  const ok=page===0||page===1&&split==='mix'||page===2&&explanation==='all'
+  if(!ok) errors.push(item)
+  document.querySelectorAll('.option').forEach(el=>{el.classList.toggle('chosen',el===b);el.setAttribute('aria-pressed',el===b)})
+  if($('hint'))$('hint').textContent=page===1?splitHint():mixHint()
+  document.querySelector('.primary').disabled=!ok
+ }
+ if(action==='proof')panel(t('Same totals, different winner','Cùng số tổng, đổi thứ hạng'),`<p>${t('Suppose six of B’s on-time trips move from off-peak to rush hour, swapping outcomes with six late trips. The schedule and both monthly totals stay fixed.','Giả sử đổi kết quả của sáu chuyến B đúng giờ lúc thấp điểm với sáu chuyến B trễ giờ lúc cao điểm. Lịch chạy và tổng số chuyến đúng giờ của mỗi tuyến không đổi.')}</p>${table([bus[0],[16,20,66,80]],trip())}<p>${t('B still has 82 on-time trips, but now wins at rush hour, 80% to 60%. Both timetables fit the original totals. You needed the split to choose.','B vẫn có 82 chuyến đúng giờ nhưng nay hơn ở giờ cao điểm, 80% so với 60%. Cả hai bảng đều khớp với số tổng ban đầu. Cần biết số liệu từng khung giờ mới chọn được.')}</p>`)
+ if(action==='next'){if(!page&&!firstGuess)firstGuess=guess;page++;draw()}
+ if(action==='back'){page--;draw()}
+ if(action==='item'){itemIndex++;unlocked=false;draw()}
+ if(action==='again')restart(true)
+ if(action==='reset')restart()
+ if(action==='print')window.print()
+})
+draw(false)
