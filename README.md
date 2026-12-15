@@ -15,6 +15,12 @@ A commuter sees two percentages on a board. A ran on time on 67 of 100 trips, B 
 3. Match the schedules. Try the extremes, then move the slider with the arrow keys. A shared 50% rush-hour share gives A 77.5% and B 70%.
 4. Transfer the reasoning to quizzes, parcel sorting and printers. Each set contains a reversal, a control and a tie. Incorrect responses can be corrected without overwriting the first attempt. Print the result before leaving the page.
 
+## Check understanding before and after
+
+Choose **Before · 2 min check** below the bus board. A kitchen problem records a choice and two rates in memory. After three practice cases, try the workshop check. The side-by-side review keeps reasoning and arithmetic separate. It flags answers that happen to match a simple average, the original total or reversed weights. Ask the student how they got there. Closing an unfinished check discards it. Reloading or restarting clears both checks.
+
+On the timetable, open **Can the same totals tell another story?** Explore all 19 possible splits for B. Move the count from 10 to 12 to 13. The winner changes while both monthly totals hold steady. The [teacher guide](LESSON.md) and [Vietnamese guide](LOPHOC.md) include the answers and a question to ask next.
+
 ## Why the rates cross
 
 | Line | Rush hour | Off-peak | Overall |

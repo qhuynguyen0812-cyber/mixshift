@@ -58,3 +58,37 @@ test('Reject impossible or undefined counts',()=>{
  for(const row of [[],['1',1,0,1],[1,2,0.5,1],null])assert.throws(()=>measure(row,0),TypeError)
  for(const p of [-1,101,3.14,NaN,'20'])assert.throws(()=>compare(bus,p),RangeError)
 })
+
+test('The slider spans every feasible timetable for B exactly once',()=>{
+ const {redistribute}=require('./model.js')
+ const cases=[]
+ for(let x=0;x<=20;x++)for(let y=0;y<=80;y++) if(x+y===82) cases.push([x,20,y,80])
+ assert.equal(cases.length,19)
+ const rows=cases.map(([x])=>redistribute(bus[1],x))
+ assert.deepEqual(rows,cases)
+ for(const [x,n,y,m] of rows) {
+   const ranks=compare([bus[0],[x,n,y,m]],100)
+   assert.equal(ranks.winner,x<12?'a':x===12?'tie':'b')
+   assert.equal(ranks.b.raw,82)
+ }
+ for(const x of [-1,0,1,21,2.5,'8',NaN]) assert.throws(()=>redistribute(bus[1],x))
+ assert.deepEqual(bus[1],[10,20,72,80])
+})
+test('Both checks hide the winner and separate reasoning from calculation',()=>{
+ const {probes,diagnose}=require('./model.js')
+ const key=[[82,75],[65,73]]
+ probes.forEach((probe,i)=>{
+  const [a,b]=probe.pair
+  const totals=probe.pair.map(([x,n,y,m])=>x+y)
+  const choices=probe.pair.map(([x,n,y,m],j)=>[Math.max(0,totals[j]-m)/n,Math.min(n,totals[j])/n])
+  assert.ok(choices[0][0]<choices[1][1] && choices[0][1]>choices[1][0])
+  assert.deepEqual(diagnose(probe,'u',key[i]),{inference:true,grades:['correct','correct']})
+  assert.deepEqual(diagnose(probe,'a',totals),{inference:false,grades:['raw','raw']})
+  const mean=([x,n,y,m])=>50*x/n+50*y/m
+  const reversed=([x,n,y,m])=>(100-probe.share)*x/n+probe.share*y/m
+  assert.deepEqual(diagnose(probe,'b',[mean(a),reversed(b)]).grades,['mean','swapped'])
+  assert.deepEqual(diagnose(probe,'u',[0,100]).grades,['other','other'])
+  for(const v of [null,[],[NaN,10],[0,-1],[101,20]])assert.throws(()=>diagnose(probe,'a',v))
+  assert.throws(()=>diagnose(probe,'',key[i]))
+ })
+})

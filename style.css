@@ -178,4 +178,16 @@ summary{cursor:pointer;font-weight:700}
  .primary{min-height:50px}
  footer{margin-top:18px;padding:14px 0}
 }
-
+footer{flex-wrap:wrap;gap:12px}
+#probeSlot:empty{display:none}
+.probeLink{border:1px solid #89a89f;background:#fff;color:#125346;border-radius:12px;padding:10px 13px;min-height:44px}
+.probeLink:hover{background:var(--soft)}
+.note{padding:12px 16px;background:var(--soft);border-left:4px solid var(--green);border-radius:8px}
+.note h3,.note p{margin:5px 0}
+section.note+section.note{margin-top:12px}
+#probeError{color:#95242b}
+#swaps{width:100%;accent-color:var(--green)}
+#proofTable{margin-top:15px}
+#held{white-space:nowrap;margin-left:10px;font-variant-numeric:tabular-nums}
+#finding{font-variant-numeric:tabular-nums}
+#sheetTitle{overflow-wrap:anywhere}

@@ -37,7 +37,36 @@
       {context:'print',share:50, pair:[[11,20,72,80],[52,80,16,20]]}
     ]
   ]
-  const api = {bus, measure, compare, sets}
+  // Move successes between time slots while preserving all four margins.
+  function redistribute(row, peak) {
+    measure(row, 0)
+    const [x,n,y,m] = row
+    const redistributed = [peak,n,x+y-peak,m]
+    measure(redistributed, 0)
+    return redistributed
+  }
+  // Separate from the six practice items. Never send or persist an answer.
+  const probes = [
+    {pair:[[56,80,18,20],[12,20,68,80]],share:40},
+    {pair:[[11,20,64,80],[52,80,17,20]],share:60}
+  ]
+  function diagnose(probe, pick, answers) {
+    const {pair,share}=probe
+    const c=compare(pair,share)
+    if (!['a','b','u'].includes(pick) || !Array.isArray(answers) || answers.length!==2)
+      throw new RangeError('Incomplete check')
+    const grades=['a','b'].map((k,i)=>{
+      const v=answers[i], r=c[k]
+      if (!Number.isFinite(v) || v<0 || v>100) throw new RangeError('Invalid percent')
+      if (v===r.matched) return 'correct'
+      if (v===r.raw) return 'raw'
+      if (v===(r.peak+r.quiet)/2) return 'mean'
+      if (v===measure(pair[i],100-share).matched) return 'swapped'
+      return 'other'
+    })
+    return {inference:pick==='u',grades}
+  }
+  const api = {bus, measure, compare, sets, redistribute, probes, diagnose}
   if (typeof module !== 'undefined' && module.exports) module.exports = api
   else root.MixModel = api
 })(globalThis)

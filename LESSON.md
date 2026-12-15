@@ -54,3 +54,16 @@ Before the lesson, use a separate paper problem. Both kitchens report completed 
 After the lesson, ask each learner to explain the reversal, compute the first set, and identify one reason the matched comparison could be misleading. One week later use the second set without the tutorial or answer key. Teachers can give the table on paper to avoid feedback during assessment. Record missing attempts separately. Compare the proportion who can justify insufficient information, and report the number who answer all three types correctly on their first try. Log where learners apply the wrong denominator, assume a 50/50 mix or expect automatic reversal.
 
 If learners improve on calculation but still reverse every result, show the control case first and ask for a counterexample before revealing any answer. If explaining the endpoints remains hard, use ten paper tickets to represent the weights. The two sets differ in difficulty and share a structure. A repeat score alone cannot show that the lesson caused improvement.
+
+## Two quick checks, one change of context
+
+Before starting the bus example, choose **Before · 2 min check** under the board. Choose using totals alone, then calculate two matched rates. Complete the lesson and three practice items. Choose **After · 2 min check** on the results screen. Compare the two attempts and ask which missing counts would have made a decision possible. Each check is optional. Finish both before resetting or reloading. An unfinished check is discarded when closed.
+
+| Context | Overall A / B | Large share | Matched A / B |
+| --- | --- | --- | --- |
+| Kitchens | 74 / 80% | 40% | 82 / 75% |
+| Workshops | 75 / 69% | 60% | 65 / 73% |
+
+In each case the first answer is insufficient information. Record this separately from the two numerical answers. A value that matches the historical rate, an equal split or swapped weights suggests a question for the student. Ask how they worked it out before attributing an error. The two checks use different questions. No outcomes are collected or inferred.
+
+For a student who chose a line from the totals, open **Can the same totals tell another story?** on the timetable. Move B from 10 to 12 to 13. The same 82 successes are compatible with three different rush-hour rankings. Ask the student to explain why 1 and 21 cannot work.

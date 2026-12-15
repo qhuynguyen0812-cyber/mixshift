@@ -15,3 +15,16 @@ Dùng cho học sinh đã biết phân số và phần trăm. Mỗi cặp có th
 3. Nêu một giới hạn và giải thích vì sao giới hạn đó quan trọng, ví dụ thời tiết khác nhau giữa các chuyến.
 
 Một tuần sau có thể dùng bộ thứ hai trên giấy. Xem đáp án trong phần Giáo viên. Chưa có kết quả thử nghiệm với lớp học thật. Điểm tính toán và khả năng giải thích cần được đánh giá riêng.
+
+## Kiểm tra hai lần với hai bối cảnh
+
+Trước khi dự đoán, chọn **Trước bài · 2 phút** ở dưới bảng xe buýt. Trả lời dựa vào số tổng rồi tính hai tỷ lệ. Sau ba bài vận dụng, chọn **Sau bài · 2 phút** ở trang kết quả. Hãy so sánh trước khi tải lại hay đặt lại bài. Đóng cửa sổ giữa chừng sẽ bỏ lần làm dở.
+
+| Bài | Tổng A / B | Tỷ trọng đơn lớn | Cùng cơ cấu A / B |
+| --- | --- | --- | --- |
+| Hai bếp | 74% / 80% | 40% | 82% / 75% |
+| Hai xưởng | 75% / 69% | 60% | 65% / 73% |
+
+Cả hai lần đều chưa đủ thông tin khi mới biết số tổng. Chấm câu này riêng với phép tính. Nếu kết quả trùng tỷ lệ gộp, trung bình cộng hay cách đảo trọng số, hãy hỏi người học đã tính thế nào. Hai đề khác nhau, nên chênh lệch điểm chưa chứng minh hiệu quả của bài học.
+
+Nếu người học chọn tuyến chỉ từ số tổng, chọn **Cùng số tổng có thể cho kết luận khác?** và kéo thanh từ 10 sang 12 rồi 13. B vẫn có 82 chuyến đúng giờ cả tháng. Hỏi vì sao lại có ba cách xếp hạng giờ cao điểm, và vì sao không thể chọn 1 hoặc 21.
