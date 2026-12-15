@@ -36,7 +36,27 @@
     try { solve(data) } catch { return null }
     return {lang:hash.slice(1,3), data}
   }
-  const api={samples,solve,unpack}
+  // Every tie has x = (p/g)k and y = (q/g)k with g = gcd(p,q).
+  // Intersect the allowable integer k ranges, without comparing rounded rates.
+  function ties({a,b}){
+    let g=a.peak, r=b.peak
+    while(r) [g,r]=[r,g%r]
+    const dx=a.peak/g, dy=b.peak/g
+    const lo=Math.max(Math.ceil(a.min/dx),Math.ceil(b.min/dy))
+    const hi=Math.min(Math.floor(a.max/dx),Math.floor(b.max/dy))
+    return {dx,dy,lo,hi,count:Math.max(0,hi-lo+1)}
+  }
+  function attempt({a,b},x,y){
+    for(const [row,n,line] of [[a,x,'A'],[b,y,'B']]){
+      if(!Number.isInteger(n)||n<0)return {error:'whole',line}
+      if(n>row.peak)return {error:'peak',line,max:row.peak}
+      if(n>row.total)return {error:'day',line,max:row.total}
+      if(n<row.min)return {error:'quiet',line,required:row.total-n,max:row.quiet}
+    }
+    const left=x*b.peak, right=y*a.peak
+    return {key:left>right?'a':left<right?'b':'t',left,right,rest:[a.total-x,b.total-y]}
+  }
+  const api={samples,solve,unpack,attempt,ties}
   if(typeof module!=='undefined' && module.exports) module.exports=api
   else root.RouteLab=api
 })(globalThis)

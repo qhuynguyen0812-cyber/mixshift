@@ -1,7 +1,7 @@
 'use strict'
 const test=require('node:test')
 const assert=require('node:assert/strict')
-const {samples,solve,unpack}=require('./routes.js')
+const {samples,solve,unpack,ties,attempt}=require('./routes.js')
 test('the same monthly rates allow three distinct answer sets',()=>{
   assert.deepEqual(samples.map(v=>solve(v).counts),[
     {a:5,t:1,b:2}, {a:3,t:0,b:1}, {a:4,t:0,b:0}
@@ -24,8 +24,16 @@ test('compare with explicit trip allocations in every schedule with 1 to 6 trips
     const possible={a:[],b:[],t:[]}
     for(const x of a.choices) for(const y of b.choices) {
       const diff=x/a.v[1]-y/b.v[1]
-      possible[diff>0?'a':diff<0?'b':'t'].push([x,y])
+      const key=diff>0?'a':diff<0?'b':'t'
+      possible[key].push([x,y])
+      const trial=attempt(s,x,y)
+      assert.equal(trial.key,key)
+      assert.deepEqual(trial.rest,[a.v[0]-x,b.v[0]-y])
     }
+    const {dx,dy,lo,hi,count}=ties(s)
+    assert.equal(count,possible.t.length)
+    assert.deepEqual(Array.from({length:count},(_,i)=>[dx*(lo+i),dy*(lo+i)]),possible.t)
+    assert.equal(count===0,lo>hi)
     assert.equal(s.pairs,a.choices.length*b.choices.length)
     for(const key of ['a','b','t']) {
       assert.equal(s.counts[key],possible[key].length)
@@ -46,4 +54,25 @@ test('reject broken link, invalid ranges, sparse input and markup',()=>{
     assert.throws(()=>solve(v))
   for(const h of ['','#en-1-2-3-4-5','#en-9-1-1-1-1-1','#en-1-1-1-1-1-1<svg>','#en-1-1-1-1-1-1-1','#vi-1-1-1-1-1-0'])
     assert.equal(unpack(h),null)
+})
+
+test('overlap alone cannot create half a trip',()=>{
+  const s=solve(samples[1])
+  assert.deepEqual(ties(s),{dx:2,dy:5,lo:1,hi:0,count:0})
+  assert.deepEqual(attempt(s,1,3),{key:'b',left:5,right:6,rest:[4,0]})
+  assert.equal(attempt(s,1,2).key,'a')
+  assert.deepEqual(attempt(s,1,1),{error:'quiet',line:'B',required:2,max:1})
+})
+test('diagnose the first broken capacity even if both rows fail',()=>{
+  const s=solve(samples[1])
+  assert.equal(attempt(s,0,0).line,'A')
+  assert.deepEqual(attempt(s,3,3),{error:'peak',line:'A',max:2})
+  assert.deepEqual(attempt(s,1,4),{error:'day',line:'B',max:3})
+  for(const invalid of [0.5,NaN,-1,'1',null,undefined,Infinity])
+    assert.deepEqual(attempt(s,1,invalid),{error:'whole',line:'B'})
+})
+test('ties include zero, full capacity and unequal denominators',()=>{
+  assert.equal(ties(solve([150,150,150,150,150,150])).count,151)
+  assert.deepEqual(ties(solve([0,150,150,0,149,1])),{dx:150,dy:149,lo:0,hi:0,count:1})
+  assert.deepEqual(ties(solve([6,4,4,9,6,6])),{dx:2,dy:3,lo:1,hi:2,count:2})
 })

@@ -6,6 +6,71 @@ let vi=navigator.language.startsWith('vi'), data, selected, first, bad, example
 const t=(en,vn)=>vi?vn:en
 const names=k=>({a:t('A leads','A cao hơn'),t:t('Tie','Bằng nhau'),b:t('B leads','B cao hơn')})[k]
 const addr=()=>location.href.split('#')[0]+'#'+(vi?'vi':'en')+'-'+data.join('-')
+let work
+const newWork=()=>({inputs:['',''],shown:false,rows:{},before:null})
+function prove(s){
+  return `<details id="proof">
+    <summary>${t('Build your own evidence','Tự lập bảng để chứng minh')}</summary>
+    <p>${t('Enter how many peak trips arrived on time. Keep both daily totals fixed. Find a different table for each result you claim.','Nhập số chuyến cao điểm đúng giờ. Giữ nguyên tổng mỗi tuyến. Hãy lập một bảng cho mỗi kết quả em chọn.')}</p>
+    <form id="tryCounts" novalidate>
+      ${['a','b'].map(k=>`<label>${t('Line','Tuyến')} ${k.toUpperCase()} · ${t('out of','trên')} ${s[k].peak}
+        <input inputmode="numeric" autocomplete="off" maxlength="3" aria-describedby="tryResult"></label>`).join('')}
+      <button class="solid">${t('Test this table','Thử bảng này')}</button>
+    </form>
+    <div id="tryResult" role="status" aria-atomic="true"></div>
+    <div id="myTables"></div>
+  </details>`
+}
+function drawProof(s,focus=false){
+  const fields=Array.from(get('tryCounts').querySelectorAll('input'))
+  fields.forEach((field,i)=>{
+    field.value=work.inputs[i]
+    field.removeAttribute('aria-invalid')
+  })
+  const out=get('tryResult')
+  out.textContent=''
+  out.removeAttribute('data-invalid')
+  if(work.shown){
+    const [x,y]=work.inputs.map(v=>/^[0-9]{1,3}$/.test(v)?Number(v):NaN)
+    const r=RouteLab.attempt(s,x,y)
+    if(r.error){
+      const field=fields[r.line==='A'?0:1]
+      const why={
+        whole:t('Enter zero or a whole number of trips.','Nhập số nguyên không âm.'),
+        peak:t('Only '+r.max+' peak trips ran.','Chỉ có '+r.max+' chuyến cao điểm.'),
+        day:t('Only '+r.max+' trips were on time all day.','Cả ngày chỉ có '+r.max+' chuyến đúng giờ.'),
+        quiet:t('This leaves '+r.required+' on-time trips for '+r.max+' off-peak slots. Try more at peak.',
+          'Còn '+r.required+' chuyến đúng giờ nhưng chỉ có '+r.max+' chuyến thấp điểm. Hãy tăng số chuyến cao điểm đúng giờ.')
+      }
+      out.textContent=r.line+' · '+why[r.error]
+      out.dataset.invalid='true'
+      field.setAttribute('aria-invalid','true')
+      if(focus)field.focus()
+    }else{
+      work.rows[r.key]=[x,y]
+      out.textContent=names(r.key)+' · '+x+' × '+s.b.peak+' = '+r.left+
+        (r.key==='a'?' > ':r.key==='b'?' < ':' = ')+r.right+' = '+y+' × '+s.a.peak
+    }
+  }
+  const saved=keys.filter(k=>work.rows[k])
+  get('myTables').innerHTML=saved.length?`
+    <p>${t('Your latest table for each result. The daily totals stay fixed.','Bảng gần nhất của em cho từng kết quả. Tổng trong ngày vẫn giữ nguyên.')}</p>
+    ${saved.map(k=>{
+      const [x,y]=work.rows[k]
+      const fractions=(row,n)=>n+'/'+row.peak+' · '+(row.total-n)+'/'+row.quiet
+      return `<div class="myRow"><b>${names(k)}</b><span>A   ${fractions(s.a,x)}</span><span>B   ${fractions(s.b,y)}</span></div>`
+    }).join('')}
+    <small>${t('Within each line, read peak first, then off-peak.','Mỗi tuyến ghi cao điểm trước, thấp điểm sau.')}</small>`:''
+}
+function tieReason(s){
+  const {dx,dy,lo,hi,count}=RouteLab.ties(s)
+  const rule=t('A tie needs peak counts of ','Muốn bằng nhau, số chuyến đúng giờ cao điểm phải là ')+
+    dx+' × k '+t('for A and ','ở A và ')+dy+' × k '+t('for B, using the same whole number k.','ở B với cùng một số nguyên k.')
+  const limits=count
+    ? t('Both schedules allow ','Cả hai lịch đều cho phép ')+(lo===hi?'k = '+lo:lo+' ≤ k ≤ '+hi)+'.'
+    : t('The schedules require ','Hai lịch đòi hỏi ')+'k ≥ '+lo+t(' and ',' và ')+'k ≤ '+hi+t(' at once. No integer works.',' cùng lúc. Không có số nào thỏa mãn.')
+  return `<p class="tieRule"><strong>${t('Can the rates tie?','Hai tỷ lệ có thể bằng nhau không?')}</strong> ${rule} ${limits}</p>`
+}
 function start(){
   const input=unpack(location.hash)
   bad=!!location.hash&&!input
@@ -13,6 +78,7 @@ function start(){
   load(input?input.data:samples[0])
 }
 function load(values){
+  work=newWork()
   data=values.slice()
   checked=false
   first=null
@@ -60,6 +126,7 @@ function draw(){
   ${keys.map(k=>`<label><input type="checkbox" value="${k}" ${selected.includes(k)?'checked':''}>${names(k)}</label>`).join('')}</fieldset>
   <button class="solid" id="check" ${selected.length?'':'disabled'}>${t('Check my choices','Kiểm tra lựa chọn')}</button></form>
   </div>
+  ${prove(s)}
   <div id="review"></div>
   ${maker()}
   <div class="sharing"><button id="copy">${t('Copy problem link','Sao chép liên kết đề')}</button>
@@ -68,6 +135,7 @@ function draw(){
   <input id="link" aria-label="${t('Problem link','Liên kết đề')}" readonly hidden>
   <p class="fine">${t('Each link contains the six counts and language. Your choices stay on this page.','Mỗi liên kết chứa sáu số liệu và ngôn ngữ. Lựa chọn chỉ lưu tạm trên trang này.')}</p>
   <section class="writing">${t('Show your work. Give the peak and off-peak counts for each possible result. Rule out the others.','Ghi cách làm. Cho số chuyến đúng giờ hai khung cho mỗi kết quả có thể xảy ra. Giải thích vì sao loại các kết quả khác.')}</section>`
+  drawProof(s)
   if(checked)review(false)
   else if(first){
     get('review').textContent=t('Choices changed. Check again to update your review.','Đã đổi lựa chọn. Kiểm tra lại để cập nhật kết quả.')
@@ -93,6 +161,8 @@ function explanation(s){
     <p>${t('For the minimum, put as many on-time trips off-peak as will fit. For the maximum, fill peak first.','Để tìm mức thấp nhất, xếp tối đa chuyến đúng giờ vào giờ thấp điểm. Để tìm mức cao nhất, xếp vào giờ cao điểm trước.')}</p>
     <div class="bounds"><span>${bounds('a')}</span><span>${bounds('b')}</span></div>
     <p>${reason}</p>
+    ${tieReason(s)}
+    <p class="prior">${t('Tables built before the first check','Bảng đã lập trước lần kiểm tra đầu')} · ${work.before.map(names).join(', ')||t('None yet','Chưa có')}</p>
     <h3>${s.pairs} ${t('possible count tables','bảng số liệu hợp lệ')}</h3>
     <p>${t('Counts describe possibilities. They give no odds. Choose a result to see one example.','Số bảng chỉ cho biết các khả năng, không cho biết xác suất. Chọn kết quả để xem ví dụ.')}</p>
     <div class="examples">${keys.map(k=>`<button data-show="${k}" aria-pressed="${k===example}" ${s.counts[k]?'':'disabled'}>${names(k)} · ${s.counts[k]}</button>`).join('')}</div>
@@ -110,12 +180,23 @@ function review(focus){
   get('paper').disabled=false
   get('paper').textContent=t('Print review','In kết quả')
   const s=solve(data)
-  if(!first)first=selected.slice()
+  if(!first){
+    first=selected.slice()
+    work.before=keys.filter(k=>work.rows[k])
+  }
   if(!example||focus) example=keys.find(k=>s.counts[k]&&!selected.includes(k))||keys.find(k=>s.counts[k])
   get('review').innerHTML=explanation(s)
   show(s)
   if(focus) get('feedback').focus()
 }
+get('lab').addEventListener('input',e=>{
+  if(e.target.form?.id!=='tryCounts')return
+  work.inputs=Array.from(e.target.form.querySelectorAll('input'),f=>f.value)
+  work.shown=false
+  get('tryResult').textContent=''
+  get('tryResult').removeAttribute('data-invalid')
+  for(const field of e.target.form.querySelectorAll('input'))field.removeAttribute('aria-invalid')
+})
 get('lab').addEventListener('change',e=>{
   if(e.target.type!=='checkbox')return
   selected=Array.from(get('answer').querySelectorAll(':checked'),el=>el.value)
@@ -128,6 +209,12 @@ get('lab').addEventListener('change',e=>{
 })
 get('lab').addEventListener('submit',e=>{
   e.preventDefault()
+  if(e.target.id==='tryCounts'){
+    work.inputs=Array.from(e.target.querySelectorAll('input'),f=>f.value)
+    work.shown=true
+    drawProof(solve(data),true)
+    return
+  }
   if(e.target.id==='answer'){
     if(selected.length)review(true)
     return
@@ -176,11 +263,13 @@ get('lab').addEventListener('click',async e=>{
   }
 })
 get('lang').onclick=()=>{
+  const proofOpen=get('proof').open
   const open=get('make').open
   const vals=Array.from(get('builder').querySelectorAll('input'),el=>el.value)
   vi=!vi
   draw()
   get('make').open=open
+  get('proof').open=proofOpen
   get('builder').querySelectorAll('input').forEach((el,i)=>el.value=vals[i])
   if(!bad)try{ history.replaceState(null,'',addr()) }catch{}
 }

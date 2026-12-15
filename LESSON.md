@@ -81,3 +81,9 @@ Open [Missing trips](challenge.html#en-5-2-4-3-3-3) before giving feedback. Ask 
 A count of tables says nothing about their relative likelihood. To derive the bounds, subtract the number of off-peak trips from the daily on-time total, with a floor of zero. The upper bound is the smaller of the daily on-time total and peak trips. Count in whole trips between the bounds.
 
 Before giving out the link, print blank sheets for two cases. Score the first response out of three. Give one point for the full set of outcomes, one for reproducing a possible table with both totals intact, and one for ruling out an impossible result or showing all three. Keep missing responses separate. After feedback, try a new schedule with the lines swapped. If learners include a tie in case 2, ask which integer counts would make the fractions equal. If they always answer that information is missing, ask for a counterexample in case 3. This is a suggested classroom protocol. No student results are available.
+
+## From guessing to evidence
+
+In case 2, ask the student to build peak counts (1, 1), then repair the first broken constraint without changing a daily total. The two valid repairs (1, 2) and (1, 3) give opposite winners. Ask why a tie still fails. If the peak denominators are p and q, divide them by their greatest common divisor g. Every equal pair of counts must be (p/g, q/g) times one integer k. Intersect the two allowed ranges for k. For 2 and 5, only (0, 0) and (2, 5) could tie, and neither fits.
+
+The review preserves the outcomes built before the learner first checked their choices. A correct selection with no tables could mean mental calculation or a guess. Ask for a construction before interpreting it. For a fresh transfer question, swap the lines and ask the student to repair the schedule on paper. No response is sent to a teacher or stored after reload.

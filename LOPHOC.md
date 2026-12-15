@@ -42,3 +42,11 @@ Mở [Những chuyến còn thiếu](challenge.html#vi-5-2-4-3-3-3). Giữ nguy�
 Số bảng không cho biết xác suất. Cận dưới bằng tổng số chuyến đúng giờ trừ số chuyến thấp điểm, lấy 0 nếu âm. Cận trên là số nhỏ hơn giữa tổng số chuyến đúng giờ và số chuyến cao điểm. Liệt kê theo từng chuyến nguyên.
 
 In phiếu trống cho hai đề trước khi xem lời giải. Chấm lần đầu trên thang 3 điểm. Mỗi ý một điểm nếu chọn đúng và đủ, lập được một bảng giữ nguyên các tổng, và chứng minh được một kết quả bất khả thi hoặc minh họa được cả ba kết quả. Ghi riêng phiếu bỏ trống. Sau khi chữa bài, dùng mục Giáo viên để tạo bài khác, thử đổi vai hai tuyến. Với đề 2, hỏi cần bao nhiêu chuyến nguyên để có tỷ lệ bằng nhau. Với đề 3, yêu cầu học sinh thử lập bảng cho B thắng. Đây là kế hoạch đánh giá đề xuất, chưa có kết quả lớp học.
+
+## Từ dự đoán đến chứng minh
+
+Ở đề 2, mở **Tự lập bảng để chứng minh** và thử nhập 1 và 1. Tuyến B chỉ có một chuyến thấp điểm nhưng cần hai chuyến đúng giờ ở khung đó. Giữ A bằng 1, đổi B lần lượt thành 2 và 3. Cả hai cách đều hợp lệ và cho hai tuyến thắng khác nhau.
+
+Để hai tỷ lệ bằng nhau, lấy số chuyến cao điểm của hai tuyến chia cho ước chung lớn nhất của chúng. Nhân cả hai kết quả với cùng một số nguyên k sẽ cho mọi cặp tử số có thể bằng tỷ lệ. Ở đề 2 chỉ có (0, 0) và (2, 5) có thể cho tỷ lệ bằng nhau. Cả hai đều vi phạm tổng đúng giờ trong ngày.
+
+Phần nhận xét ghi những kết quả đã được minh họa trước lần kiểm tra lựa chọn đầu tiên. Nếu học sinh chọn đúng nhưng chưa lập bảng, hỏi cách tính trước khi kết luận. Thử đổi vai hai tuyến rồi yêu cầu lập bảng trên giấy. Tải lại trang sẽ xóa câu trả lời.

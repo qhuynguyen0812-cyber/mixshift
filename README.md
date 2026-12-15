@@ -14,6 +14,12 @@ A is on time for five of six trips. B is on time for three of six. In case 2, A 
 
 Check every result you can defend. Select a result to reconstruct the missing trips and see the fraction comparison. In the teacher panel, enter six anonymous counts to create another problem. Copy the problem link or print a blank sheet before checking. A checked sheet includes the initial choices and one worked example. The link carries the counts and language only. Use invented data.
 
+## Build a counterexample before seeing the answer
+
+[Try case 2](https://qhuynguyen0812-cyber.github.io/mixshift/challenge.html#en-5-2-4-3-5-1). Open **Build your own evidence**. Enter peak counts 1 and 1. Line B would need two on-time trips in one off-peak slot. Keep A at 1 and change B to 2, then 3. Both schedules now work and the winner switches. The two tables stay visible. Check your choices to see why a tie is impossible.
+
+The review records which outcomes the learner built before their first answer check. Later work cannot change that snapshot. Changing the language keeps the evidence. Changing the problem starts over. Links and blank worksheets omit attempts. Try **Tiếng Việt** for the same exercise in Vietnamese.
+
 ## One question, two possible timetables
 
 A commuter sees two percentages on a board. A ran on time on 67 of 100 trips, B on 82 of 100. Which performed better in rush hour?
@@ -47,7 +53,7 @@ The endpoints bound every intermediate difference. This comparison holds observe
 [Teaching plan, alternative evidence and proposed evaluation](LESSON.md) · [Bản hướng dẫn tiếng Việt](LOPHOC.md)
 
 - Run `node --test check.cjs routes.test.cjs` with Node 22 or newer. The calculation module is independent of the interface. Tests cover all 101 bus mixes, impossible counts, exact comparisons, distinct timetables and an answer key for six new cases.
-- The new tests check 82,944 input sets against an independent enumeration of peak and off-peak counts for one to six trips in each period. They cover all seven nonempty sets of outcomes and a maximum of 22,801 tables per problem.
+- The new tests check 82,944 input sets against an independent enumeration of peak and off-peak counts for one to six trips in each period. They also test the tie formula and every feasible student table against the enumeration. They cover all seven nonempty sets of outcomes and a maximum of 22,801 tables per problem.
 - For offline use, copy both HTML files, both CSS files and all five JS files into the same folder. The program keeps answers only in memory. Reloading clears them.
 - `scene.js` draws the street in SVG. `model.js` uses integer counts and BigInt cross-products for comparisons. `lab.js` handles the bilingual lesson, first attempts, decimal commas and the printable summary.
 - The teacher key is intentionally available. Use this as formative practice, outside high-stakes testing.
