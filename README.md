@@ -6,6 +6,14 @@ Open `index.html` in a modern browser. Choose **Tiếng Việt** for Vietnamese.
 
 ![Two bus lines arrive at Central Station with different monthly totals](images/commute.png)
 
+## Can the timetable itself rule out a tie?
+
+[Give the class a new problem](https://qhuynguyen0812-cyber.github.io/mixshift/challenge.html#en-5-2-4-3-5-1) · [Tạo bài tiếng Việt](https://qhuynguyen0812-cyber.github.io/mixshift/challenge.html#vi-5-2-4-3-5-1)
+
+A is on time for five of six trips. B is on time for three of six. In case 2, A runs two peak trips and B runs five. The ranges overlap, yet a tie is impossible. A can score 1/2 or 2/2 at peak time. B can score 2/5 or 3/5. A single extra peak trip can change which results are possible.
+
+Check every result you can defend. Select a result to reconstruct the missing trips and see the fraction comparison. In the teacher panel, enter six anonymous counts to create another problem. Copy the problem link or print a blank sheet before checking. A checked sheet includes the initial choices and one worked example. The link carries the counts and language only. Use invented data.
+
 ## One question, two possible timetables
 
 A commuter sees two percentages on a board. A ran on time on 67 of 100 trips, B on 82 of 100. Which performed better in rush hour?
@@ -38,8 +46,9 @@ The endpoints bound every intermediate difference. This comparison holds observe
 
 [Teaching plan, alternative evidence and proposed evaluation](LESSON.md) · [Bản hướng dẫn tiếng Việt](LOPHOC.md)
 
-- Run `node --test check.cjs` with Node 22 or newer. The calculation module is independent of the interface. Tests cover all 101 bus mixes, impossible counts, exact comparisons, distinct timetables and an answer key for six new cases.
-- For the classroom version, copy the HTML, CSS and three JS files into the same folder. The program keeps answers only in memory. Reloading clears them.
+- Run `node --test check.cjs routes.test.cjs` with Node 22 or newer. The calculation module is independent of the interface. Tests cover all 101 bus mixes, impossible counts, exact comparisons, distinct timetables and an answer key for six new cases.
+- The new tests check 82,944 input sets against an independent enumeration of peak and off-peak counts for one to six trips in each period. They cover all seven nonempty sets of outcomes and a maximum of 22,801 tables per problem.
+- For offline use, copy both HTML files, both CSS files and all five JS files into the same folder. The program keeps answers only in memory. Reloading clears them.
 - `scene.js` draws the street in SVG. `model.js` uses integer counts and BigInt cross-products for comparisons. `lab.js` handles the bilingual lesson, first attempts, decimal commas and the printable summary.
 - The teacher key is intentionally available. Use this as formative practice, outside high-stakes testing.
 

@@ -67,3 +67,17 @@ Before starting the bus example, choose **Before · 2 min check** under the boar
 In each case the first answer is insufficient information. Record this separately from the two numerical answers. A value that matches the historical rate, an equal split or swapped weights suggests a question for the student. Ask how they worked it out before attributing an error. The two checks use different questions. No outcomes are collected or inferred.
 
 For a student who chose a line from the totals, open **Can the same totals tell another story?** on the timetable. Move B from 10 to 12 to 13. The same 82 successes are compatible with three different rush-hour rankings. Ask the student to explain why 1 and 21 cannot work.
+
+## Extension · Can a schedule force an answer?
+
+Open [Missing trips](challenge.html#en-5-2-4-3-3-3) before giving feedback. Ask for all possible peak results, with proof. Have a partner try to refute one claim by constructing a different table. Repeat with the same daily totals and a different schedule.
+
+| Case | Possible peak fractions A | Possible peak fractions B | Tables with A ahead / tie / B ahead |
+| --- | --- | --- | --- |
+| 1 | 1/2, 2/2 | 0/3, 1/3, 2/3, 3/3 | 5 / 1 / 2 |
+| 2 | 1/2, 2/2 | 2/5, 3/5 | 3 / 0 / 1 |
+| 3 | 4/5, 5/5 | 2/5, 3/5 | 4 / 0 / 0 |
+
+A count of tables says nothing about their relative likelihood. To derive the bounds, subtract the number of off-peak trips from the daily on-time total, with a floor of zero. The upper bound is the smaller of the daily on-time total and peak trips. Count in whole trips between the bounds.
+
+Before giving out the link, print blank sheets for two cases. Score the first response out of three. Give one point for the full set of outcomes, one for reproducing a possible table with both totals intact, and one for ruling out an impossible result or showing all three. Keep missing responses separate. After feedback, try a new schedule with the lines swapped. If learners include a tie in case 2, ask which integer counts would make the fractions equal. If they always answer that information is missing, ask for a counterexample in case 3. This is a suggested classroom protocol. No student results are available.

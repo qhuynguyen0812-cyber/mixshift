@@ -17,6 +17,8 @@ function draw(focus=true) {
   $('reset').setAttribute('aria-label',$('reset').title=t('Restart lesson','Học lại từ đầu'))
   $('close').setAttribute('aria-label',t('Close','Đóng'))
   $('steps').innerHTML=stageNames().map((n,j)=>`<li ${j===page?'aria-current="step"':''} class="${j<page?'done':''}"><i>${j<page?'✓':j+1}</i>${n}</li>`).join('')
+  $('create').textContent=t('Create a problem ↗','Tạo bài mới ↗')
+  $('create').href='challenge.html#'+(vi?'vi':'en')+'-5-2-4-3-3-3'
   $('foot').textContent=t('Simulated data  /  Saved only on this screen','Dữ liệu mô phỏng  /  Chỉ lưu tạm trên trang này')
   $('probeSlot').innerHTML=(page===0&&probes.length===0)||probes.length===2 ? probeButton() : ''
   $('method').textContent=t('How the math works','Cách tính')
@@ -281,6 +283,7 @@ function guide(){
  <p>${t('Ask for a silent prediction. What additional counts would you request? A correct guess without evidence is still a guess.','Yêu cầu từng bạn dự đoán. Cần biết thêm số liệu nào? Đoán đúng mà thiếu bằng chứng vẫn chỉ là đoán.')}</p>
  <h3>${t('In pairs · 4 min','Theo cặp · 4 phút')}</h3>
  <p>${t('One student defends B for the observed month. The other defends A for a rider who travels only at peak hours. Swap roles and compare a shared schedule. Ask why testing a single mix is insufficient.','Một bạn bảo vệ B cho tháng đã qua. Bạn kia bảo vệ A cho hành khách chỉ đi giờ cao điểm. Đổi vai và thử cùng lịch. Tại sao chỉ thử một tỷ trọng là chưa đủ?')}</p>
+ <p><a class="proof" href="${$('create').href}" target="_blank" rel="noopener">${t('Create a problem with different trip counts ↗','Tự tạo bài với số chuyến khác ↗')}</a></p>
  <h3>${t('Exit check · 4 min','Đánh giá cuối giờ · 4 phút')}</h3>
  <p>${t('Use set 1 independently. Print the summary before resetting. Use set 2 another day. Score the explanation separately. Give one point each for naming the unequal mix, justifying the range with both endpoints, and naming a possible confounder such as weather.','Làm bộ 1 độc lập. In kết quả trước khi đặt lại. Hôm khác làm bộ 2. Chấm riêng phần giải thích. Mỗi ý một điểm nếu nêu được cơ cấu khác nhau, chứng minh khoảng chênh bằng hai đầu mút và chỉ ra yếu tố gây nhiễu như thời tiết.')}</p>
  <details><summary>${t('Teacher answer key','Đáp án cho giáo viên')}</summary>

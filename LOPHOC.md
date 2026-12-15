@@ -28,3 +28,17 @@ Trước khi dự đoán, chọn **Trước bài · 2 phút** ở dưới bảng
 Cả hai lần đều chưa đủ thông tin khi mới biết số tổng. Chấm câu này riêng với phép tính. Nếu kết quả trùng tỷ lệ gộp, trung bình cộng hay cách đảo trọng số, hãy hỏi người học đã tính thế nào. Hai đề khác nhau, nên chênh lệch điểm chưa chứng minh hiệu quả của bài học.
 
 Nếu người học chọn tuyến chỉ từ số tổng, chọn **Cùng số tổng có thể cho kết luận khác?** và kéo thanh từ 10 sang 12 rồi 13. B vẫn có 82 chuyến đúng giờ cả tháng. Hỏi vì sao lại có ba cách xếp hạng giờ cao điểm, và vì sao không thể chọn 1 hoặc 21.
+
+## Mở rộng · Khi nào lịch chạy đã đủ để kết luận?
+
+Mở [Những chuyến còn thiếu](challenge.html#vi-5-2-4-3-3-3). Giữ nguyên số chuyến đúng giờ trong ngày, tuyến A đạt 5/6, tuyến B đạt 3/6. Yêu cầu học sinh chọn mọi kết quả có thể có vào giờ cao điểm, rồi đổi phiếu cho bạn tìm phản ví dụ.
+
+| Đề | Tỷ lệ cao điểm A | Tỷ lệ cao điểm B | Số bảng A hơn / bằng / B hơn |
+| --- | --- | --- | --- |
+| 1 | 1/2, 2/2 | 0/3, 1/3, 2/3, 3/3 | 5 / 1 / 2 |
+| 2 | 1/2, 2/2 | 2/5, 3/5 | 3 / 0 / 1 |
+| 3 | 4/5, 5/5 | 2/5, 3/5 | 4 / 0 / 0 |
+
+Số bảng không cho biết xác suất. Cận dưới bằng tổng số chuyến đúng giờ trừ số chuyến thấp điểm, lấy 0 nếu âm. Cận trên là số nhỏ hơn giữa tổng số chuyến đúng giờ và số chuyến cao điểm. Liệt kê theo từng chuyến nguyên.
+
+In phiếu trống cho hai đề trước khi xem lời giải. Chấm lần đầu trên thang 3 điểm. Mỗi ý một điểm nếu chọn đúng và đủ, lập được một bảng giữ nguyên các tổng, và chứng minh được một kết quả bất khả thi hoặc minh họa được cả ba kết quả. Ghi riêng phiếu bỏ trống. Sau khi chữa bài, dùng mục Giáo viên để tạo bài khác, thử đổi vai hai tuyến. Với đề 2, hỏi cần bao nhiêu chuyến nguyên để có tỷ lệ bằng nhau. Với đề 3, yêu cầu học sinh thử lập bảng cho B thắng. Đây là kế hoạch đánh giá đề xuất, chưa có kết quả lớp học.

@@ -1,0 +1,77 @@
+a{color:var(--ink);text-decoration:none}
+a:hover{text-decoration:underline}
+main{padding-block:36px 44px;max-width:980px}
+h1{font-size:clamp(33px,4.8vw,56px);margin:8px 0}
+.cases,.line,.ticket,.examples,.sharing,.bounds{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cases,.examples,.sharing{margin:15px 0 19px}
+.cases span,.fine,#status{font-size:15px;color:var(--muted)}
+.cases span{margin-inline-start:6px}
+button:not(#lang){padding:10px 16px;border:1px solid #9cb8ab;border-radius:12px;min-height:44px}
+button[aria-pressed=true],button.solid{background:var(--ink);color:white}
+button:hover:not(:disabled){box-shadow:0 0 0 2px var(--green)}
+button:disabled{cursor:default;color:#445952;background:#e6ece7}
+.duo{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.manifest,#answer,details,.review{padding:clamp(17px,2.4vw,28px);background:#fffefa;border:1px solid var(--edge);border-radius:20px}
+.manifest{background:#123c37;color:white;display:flex;flex-direction:column}
+.manifest small{color:#c3e4d6}
+.line,.ticket{justify-content:space-between}
+.ticket{padding-bottom:16px;border-bottom:1px dashed #a2cabc}
+.line{padding:17px 0;flex:1}
+.line+.line{border-top:1px solid #42675f}
+.line:last-child{padding-bottom:0}
+.line .badge{color:var(--ink)}
+.mainrate,.times{display:grid;gap:3px}
+.mainrate{flex:1}
+.mainrate b{font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.04em}
+.times{font-size:16px;text-align:right}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+legend{font-size:21px;font-weight:700;line-height:1.2;margin-bottom:12px;padding:0}
+#answer label{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--edge);border-radius:10px;margin-bottom:7px;cursor:pointer;min-height:44px}
+#answer label:has(:checked){background:var(--soft);border-color:var(--green)}
+#answer input{width:20px;height:20px;accent-color:var(--green);margin:0}
+#check{width:100%;margin-top:7px}
+#review:not(:empty),details{margin-top:18px}
+.review p,details p{margin:10px 0}
+.review h2{margin-top:0}
+.bounds{justify-content:space-between;font-weight:700;background:var(--soft);border-radius:10px;padding:12px;font-variant-numeric:tabular-nums}
+#witness table{margin-top:12px;width:100%}
+#witness td,#witness th{text-align:center;padding:10px 3px}
+summary{cursor:pointer;font-weight:700;color:var(--green)}
+#builder fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:17px auto}
+#builder legend{font-size:17px;margin-bottom:4px}
+#builder label{display:flex;flex-direction:column;justify-content:space-between;font-size:15px}
+#builder input,#link{width:100%;min-width:0;border:1px solid #81998b;border-radius:8px;padding:9px;font-size:17px;background:white}
+#error,[role=alert]{color:#95242b;font-weight:700}
+.writing{display:none}
+@media(max-width:840px){.duo{grid-template-columns:minmax(0,1fr)}main{max-width:590px;padding-top:20px}}
+@media(max-width:550px){
+  .cases span{width:100%;margin:0}
+  .cases,.sharing,.examples{gap:6px}
+  button:not(#lang){padding:8px 12px;font-size:15px}
+  .times{font-size:14px}
+  .line small{font-size:12px}
+  #builder fieldset{gap:6px}
+  #builder label{font-size:13px}
+  #witness th,#witness td{font-size:13px;overflow-wrap:anywhere}
+}
+@media(max-width:390px){
+  .line{gap:7px}
+  .times{display:flex;gap:12px;width:100%;padding-left:41px}
+  #witness th,#witness td{padding-inline:1px;font-size:12px}
+}
+@media print{
+  @page{size:A4;margin:13mm}
+  body,main,.manifest,.manifest small,.review p,.fine{color:black;background:white;font-size:11pt}
+  main{width:100%;max-width:none;padding:0}
+  header,.sharing,details,#link,.fine,.cases,#check,.eyebrow{display:none!important}
+  .duo{grid-template-columns:1fr 1fr;gap:10px}
+  .manifest,#answer,.review{padding:12px;break-inside:avoid}
+  .mainrate b,legend,h3{font-size:14pt}
+  h1{font-size:20pt}
+  .manifest .times{font-size:10pt}
+  .review p,.line,.intro,h3,.examples{margin:6px 0;padding-block:3px}
+  #answer label,.examples button{min-height:0;padding:4px}
+  .examples button{display:inline-block;color:black;background:white}
+  .examples button[aria-pressed=true]{border:2px solid black}
+  .writing{display:block;margin-top:20px;border-top:1px solid black;padding-top:10px}
+}

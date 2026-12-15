@@ -191,3 +191,5 @@ section.note+section.note{margin-top:12px}
 #held{white-space:nowrap;margin-left:10px;font-variant-numeric:tabular-nums}
 #finding{font-variant-numeric:tabular-nums}
 #sheetTitle{overflow-wrap:anywhere}
+#create{text-decoration:none;display:inline-flex;align-items:center;font-weight:650}
+@media print{#create{display:none}}
