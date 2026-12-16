@@ -93,6 +93,30 @@ function pick(values){
   catch { if(location.href!==addr()) location.replace(addr()) }
   get('question').focus()
 }
+function checkBuilder(focus=false){
+  const fields=Array.from(get('builder').querySelectorAll('input'))
+  const result=RouteLab.readProblem(fields.map(field=>field.value))
+  const out=get('error')
+  for(const field of fields){
+    field.removeAttribute('aria-invalid')
+    field.removeAttribute('aria-describedby')
+  }
+  if(!result.error){
+    out.textContent=''
+    return result.values
+  }
+  const line=result.field<3?'A':'B'
+  const why=result.error==='period'
+    ? t('Enter 1–150 trips for each period.','Nhập 1–150 chuyến cho mỗi khung giờ.')
+    : t('On-time trips must be a whole number from 0 to ','Số chuyến đúng giờ phải là số nguyên từ 0 đến ')+result.max+'.'
+  const field=fields[result.field]
+  const message=line+' · '+why
+  if(out.textContent!==message)out.textContent=message
+  field.setAttribute('aria-invalid','true')
+  field.setAttribute('aria-describedby','error')
+  if(focus)field.focus()
+  return null
+}
 function maker(){
   const fields=[t('On time','Đúng giờ'),t('Peak trips','Cao điểm'),t('Off-peak trips','Thấp điểm')]
   return `<details id="make">
@@ -190,6 +214,10 @@ function review(focus){
   if(focus) get('feedback').focus()
 }
 get('lab').addEventListener('input',e=>{
+  if(e.target.form?.id==='builder'){
+    if(get('error').textContent)checkBuilder()
+    return
+  }
   if(e.target.form?.id!=='tryCounts')return
   work.inputs=Array.from(e.target.form.querySelectorAll('input'),f=>f.value)
   work.shown=false
@@ -219,23 +247,9 @@ get('lab').addEventListener('submit',e=>{
     if(selected.length)review(true)
     return
   }
-  const fields=Array.from(get('builder').querySelectorAll('input'))
-  const v=fields.map(f=>/^[0-9]{1,3}$/.test(f.value)?Number(f.value):NaN)
-  for(const i of [0,3]){
-    const line=i===0?'A':'B'
-    const invalid=[i+1,i+2].find(k=>!(v[k]>=1&&v[k]<=150))
-    if(invalid!==undefined){
-      get('error').textContent=line+' · '+t('Enter 1–150 trips for each period.','Nhập 1–150 chuyến cho mỗi khung giờ.')
-      fields[invalid].focus()
-      return
-    }
-    if(!(v[i]>=0&&v[i]<=v[i+1]+v[i+2])){
-      get('error').textContent=line+' · '+t('On-time trips must be a whole number from 0 to ','Số chuyến đúng giờ phải là số nguyên từ 0 đến ')+(v[i+1]+v[i+2])+'.'
-      fields[i].focus()
-      return
-    }
-  }
-  pick(v)
+  if(e.target.id!=='builder')return
+  const values=checkBuilder(true)
+  if(values)pick(values)
 })
 get('lab').addEventListener('click',async e=>{
   const el=e.target.closest('button')
@@ -265,12 +279,14 @@ get('lab').addEventListener('click',async e=>{
 get('lang').onclick=()=>{
   const proofOpen=get('proof').open
   const open=get('make').open
+  const hadError=!!get('error').textContent
   const vals=Array.from(get('builder').querySelectorAll('input'),el=>el.value)
   vi=!vi
   draw()
   get('make').open=open
   get('proof').open=proofOpen
   get('builder').querySelectorAll('input').forEach((el,i)=>el.value=vals[i])
+  if(hadError)checkBuilder()
   if(!bad)try{ history.replaceState(null,'',addr()) }catch{}
 }
 let checked=false

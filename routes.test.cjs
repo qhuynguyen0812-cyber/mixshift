@@ -1,7 +1,7 @@
 'use strict'
 const test=require('node:test')
 const assert=require('node:assert/strict')
-const {samples,solve,unpack,ties,attempt}=require('./routes.js')
+const {samples,solve,unpack,ties,attempt,readProblem}=require('./routes.js')
 test('the same monthly rates allow three distinct answer sets',()=>{
   assert.deepEqual(samples.map(v=>solve(v).counts),[
     {a:5,t:1,b:2}, {a:3,t:0,b:1}, {a:4,t:0,b:0}
@@ -75,4 +75,34 @@ test('ties include zero, full capacity and unequal denominators',()=>{
   assert.equal(ties(solve([150,150,150,150,150,150])).count,151)
   assert.deepEqual(ties(solve([0,150,150,0,149,1])),{dx:150,dy:149,lo:0,hi:0,count:1})
   assert.deepEqual(ties(solve([6,4,4,9,6,6])),{dx:2,dy:3,lo:1,hi:2,count:2})
+})
+
+test('teacher entries identify the exact field and keep existing counts intact',()=>{
+  const source=['5','2','4','3','5','1']
+  for(const field of [0,1,2,3,4,5]){
+    for(const bad of ['','-1','1.5',' 2','2 ','1e2','١','0000',null,NaN,Infinity,undefined]){
+      const row=source.slice()
+      row[field]=bad
+      const before=row.slice()
+      assert.deepEqual(readProblem(row),field%3?{field,error:'period'}:{field,error:'total',max:6})
+      assert.deepEqual(row,before)
+    }
+  }
+  assert.throws(()=>readProblem(source.slice(1)),TypeError)
+  assert.deepEqual(readProblem(['7','2','4','3','5','1']),{error:'total',field:0,max:6})
+  assert.deepEqual(readProblem(['5','2','4','3','1','1']),{error:'total',field:3,max:2})
+  assert.deepEqual(readProblem(['5','0','4','3','151','1']),{error:'period',field:1})
+  assert.deepEqual(readProblem(['5','2','4','3','151','1']),{error:'period',field:4})
+})
+test('the published link can reproduce every accepted teacher limit',()=>{
+  for(const peak of [1,2,149,150])for(const quiet of [1,2,149,150]){
+    for(const total of [0,1,peak+quiet-1,peak+quiet]){
+      const values=[total,peak,quiet,peak+quiet-total,quiet,peak]
+      const result=readProblem(values.map(v=>String(v).padStart(3,'0')))
+      assert.deepEqual(result,{values})
+      for(const language of ['en','vi']){
+        assert.deepEqual(unpack('#'+language+'-'+result.values.join('-')),{lang:language,data:values})
+      }
+    }
+  }
 })

@@ -56,7 +56,20 @@
     const left=x*b.peak, right=y*a.peak
     return {key:left>right?'a':left<right?'b':'t',left,right,rest:[a.total-x,b.total-y]}
   }
-  const api={samples,solve,unpack,attempt,ties}
+  // Parse raw teacher input before updating the shared problem or the student's work.
+  function readProblem(raw) {
+    if(!Array.isArray(raw)||raw.length!==6)throw new TypeError('Use six fields')
+    const values=Array.from(raw,v=>typeof v==='string' && /^[0-9]{1,3}$/.test(v)?Number(v):NaN)
+    for(const i of [0,3]){
+      for(const field of [i+1,i+2]){
+        if(!(values[field]>=1 && values[field]<=150))return {field,error:'period'}
+      }
+      const max=values[i+1]+values[i+2]
+      if(!(values[i]>=0 && values[i]<=max))return {field:i,error:'total',max}
+    }
+    return {values}
+  }
+  const api={samples,solve,unpack,attempt,ties,readProblem}
   if(typeof module!=='undefined' && module.exports) module.exports=api
   else root.RouteLab=api
 })(globalThis)
