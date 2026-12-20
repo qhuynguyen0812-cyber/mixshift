@@ -50,3 +50,25 @@ In phiếu trống cho hai đề trước khi xem lời giải. Chấm lần đ�
 Để hai tỷ lệ bằng nhau, lấy số chuyến cao điểm của hai tuyến chia cho ước chung lớn nhất của chúng. Nhân cả hai kết quả với cùng một số nguyên k sẽ cho mọi cặp tử số có thể bằng tỷ lệ. Ở đề 2 chỉ có (0, 0) và (2, 5) có thể cho tỷ lệ bằng nhau. Cả hai đều vi phạm tổng đúng giờ trong ngày.
 
 Phần nhận xét ghi những kết quả đã được minh họa trước lần kiểm tra lựa chọn đầu tiên. Nếu học sinh chọn đúng nhưng chưa lập bảng, hỏi cách tính trước khi kết luận. Thử đổi vai hai tuyến rồi yêu cầu lập bảng trên giấy. Tải lại trang sẽ xóa câu trả lời.
+
+## Đổi giờ một chuyến · 3 phút
+
+Mở [đề 2](https://qhuynguyen0812-cyber.github.io/mixshift/challenge.html#vi-5-2-4-3-5-1). Tuyến A giữ nguyên. Tuyến B vẫn chạy sáu chuyến, ba chuyến đúng giờ. Hỏi học sinh phải đổi giờ ít nhất mấy chuyến của B để hai tỷ lệ cao điểm có thể bằng nhau. Ghi dự đoán trước khi xem biểu đồ.
+
+Chuyển một chuyến cao điểm sang thấp điểm. Lúc cao điểm, A có thể đạt 1/2 và B đạt 2/4. Lúc thấp điểm, A đạt 4/4 và B đạt 1/2. Yêu cầu học sinh cộng lại từng dòng. Lịch cũ của B chỉ cho phép 2/5 hoặc 3/5 vào giờ cao điểm nên không thể hòa. Ví dụ mới chứng minh một chuyến là đủ. Việc loại được lịch cũ giải thích vì sao đó là mức ít nhất.
+
+* Nếu học sinh chỉ nhìn hai khoảng tỷ lệ chồng lên nhau, hỏi một nửa của năm chuyến là bao nhiêu chuyến nguyên.
+* Nếu học sinh chỉ thử chuyển một chiều, mở [đề có hai lịch gần nhất](https://qhuynguyen0812-cyber.github.io/mixshift/challenge.html#vi-2-2-1-2-3-7). Từ ba chuyến cao điểm, B có thể chuyển thành hai hoặc bốn.
+* Khi B chạy 300 chuyến, giới hạn 150 chuyến mỗi khung chỉ cho phép một lịch. Đề nghị học sinh giải thích vì sao thanh trượt bị khóa.
+
+## Sau một tuần · 4 phút
+
+In [Ca trực thư viện](https://qhuynguyen0812-cyber.github.io/mixshift/archive.html#vi) ở bất kỳ bước nào. Che phần 2. Đề nghị từng bạn chọn và giải thích trước khi xem bảng chi tiết. Làm độc lập trên giấy trước khi mở thanh trượt. Có thể đọc đề thành tiếng. Mỗi hàng dưới đây được một điểm nếu nêu đủ lập luận.
+
+| Tiêu chí | Ví dụ đạt yêu cầu | Gợi ý khi còn thiếu |
+| --- | --- | --- |
+| Xác định dữ kiện còn thiếu | Cần số bản đồ được giao và số bản đồ đúng hạn của từng tổ. Tổng chưa đủ. A hơn khi xét bản đồ, 14/20 so với 2/5. | Mẫu số gồm những tài liệu nào? |
+| Dùng cùng trọng số | Khi bản đồ chiếm 30%, A đạt 63% và B đạt 75%. Có phép tính cho cả hai tổ. | 70% còn lại chỉ cùng loại tài liệu ở cả hai tổ chưa? |
+| Bác bỏ kết luận “B luôn hơn” và giải thích khi hòa | Khi bản đồ chiếm 70%, A đạt 67%, B đạt 55%. Hai chênh lệch ngược chiều cùng bằng 30 điểm phần trăm nên triệt tiêu ở tỷ trọng 50%. | Nếu chỉ có ảnh thì ai hơn? Nếu chỉ có bản đồ thì sao? |
+
+Ghi riêng câu bỏ trống. So sánh cách giải thích và số bài làm đủ ý. Đề trước bài học, cuối buổi và sau một tuần dùng số liệu khác nhau, nên chênh lệch điểm chưa chứng minh được hiệu quả của bài học. Khi dạy thử, đếm xem bao nhiêu bạn tính đúng cả hai lần nhưng vẫn chọn B chỉ từ số tổng. Nếu còn nhầm, mở đầu buổi sau bằng yêu cầu lập hai bảng giữ nguyên tổng nhưng khác bên thắng. Chỉ ghi số lượng ẩn danh của cả lớp. Chưa có dữ liệu thực nghiệm.

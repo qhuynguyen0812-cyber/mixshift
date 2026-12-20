@@ -6,11 +6,19 @@ Open `index.html` in a modern browser. Choose **Tiếng Việt** for Vietnamese.
 
 ![Two bus lines arrive at Central Station with different monthly totals](images/commute.png)
 
+## Can the conclusion survive one changed trip?
+
+[Start with only the totals](https://qhuynguyen0812-cyber.github.io/mixshift/) · [Try the one-trip puzzle](https://qhuynguyen0812-cyber.github.io/mixshift/challenge.html#en-5-2-4-3-5-1) · [Print the delayed check](https://qhuynguyen0812-cyber.github.io/mixshift/archive.html#en) · [Bài sau một tuần](https://qhuynguyen0812-cyber.github.io/mixshift/archive.html#vi)
+
+In case 2, check **A leads** and **B leads**, then predict the smallest schedule change that permits a tie. Shifting one of B's five peak trips to off-peak makes 1/2 = 2/4 feasible. The daily totals stay fixed. Tap a timetable on the map or move through it with the arrow keys. The evidence changes with the timetable. It includes the integer bounds when equality fails.
+
+A week later, ask whether the same reasoning works in a library. The first choice is locked before the breakdown appears. Give both teams 30%, 50% and 70% maps. B leads, they tie, then A leads. Ask why a universal conclusion worked on the bus and fails here. Printing this exercise always produces an unanswered sheet. The key and a three-point explanation rubric are in the teacher guides.
+
 ## Can the timetable itself rule out a tie?
 
 [Give the class a new problem](https://qhuynguyen0812-cyber.github.io/mixshift/challenge.html#en-5-2-4-3-5-1) · [Tạo bài tiếng Việt](https://qhuynguyen0812-cyber.github.io/mixshift/challenge.html#vi-5-2-4-3-5-1)
 
-A is on time for five of six trips. B is on time for three of six. In case 2, A runs two peak trips and B runs five. The ranges overlap, yet a tie is impossible. A can score 1/2 or 2/2 at peak time. B can score 2/5 or 3/5. A single extra peak trip can change which results are possible.
+A is on time for five of six trips. B is on time for three of six. In case 2, A runs two peak trips and B runs five. The ranges overlap, yet a tie is impossible. A can score 1/2 or 2/2 at peak time. B can score 2/5 or 3/5. Moving a peak trip into the other period changes the fractions available.
 
 Check every result you can defend. Select a result to reconstruct the missing trips and see the fraction comparison. In the teacher panel, enter six anonymous counts to create another problem. Copy the problem link or print a blank sheet before checking. A checked sheet includes the initial choices and one worked example. The link carries the counts and language only. Use invented data.
 
@@ -53,8 +61,8 @@ The endpoints bound every intermediate difference. This comparison holds observe
 [Teaching plan, alternative evidence and proposed evaluation](LESSON.md) · [Bản hướng dẫn tiếng Việt](LOPHOC.md)
 
 - Run `node --test check.cjs routes.test.cjs` with Node 22 or newer. The calculation module is independent of the interface. Tests cover all 101 bus mixes, impossible counts, exact comparisons, distinct timetables and an answer key for six new cases.
-- The new tests check 82,944 input sets against an independent enumeration of peak and off-peak counts for one to six trips in each period. They also test the tie formula and every feasible student table against the enumeration. They cover all seven nonempty sets of outcomes and a maximum of 22,801 tables per problem.
-- For offline use, copy both HTML files, both CSS files and all five JS files into the same folder. The program keeps answers only in memory. Reloading clears them.
+- The tests check 82,944 input sets against an independent enumeration of peak and off-peak counts for one to six trips in each period. They also test the tie formula and every feasible student table against the enumeration. They cover all seven nonempty sets of outcomes and a maximum of 22,801 tables per problem. An independent search checks 558,144 alternative schedules, including both nearest solutions in 3,957 cases. The archive example tests the predicted winner at every whole percentage.
+- For offline use, keep all three HTML files, the three stylesheets and the six JavaScript files together. Open index.html. The program keeps answers only in memory. Reloading clears them.
 - `scene.js` draws the street in SVG. `model.js` uses integer counts and BigInt cross-products for comparisons. `lab.js` handles the bilingual lesson, first attempts, decimal commas and the printable summary.
 - The teacher key is intentionally available. Use this as formative practice, outside high-stakes testing.
 

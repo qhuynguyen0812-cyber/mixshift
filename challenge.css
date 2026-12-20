@@ -95,3 +95,54 @@ button.solid:hover,button[aria-pressed=true]:hover{color:white}
   .examples button[aria-pressed=true]{border:2px solid black}
   .writing{display:block;margin-top:20px;border-top:1px solid black;padding-top:10px}
 }
+
+.moves{margin-top:18px;background:#fffefa;border:1px solid var(--edge);border-radius:20px;padding:clamp(17px,2.4vw,28px)}
+.moves h2{margin:8px 0 12px}
+.moves h3{margin-top:16px}
+.moves p{margin:8px 0}
+.moves .saved{font-weight:650;margin-bottom:18px}
+#moveOptions:not([hidden]),.moveShortcuts,.moveKey,.rangeEnds{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+#moveOptions{margin-top:15px}
+.moveKey,.rangeEnds{font-size:14px;font-variant-numeric:tabular-nums}
+.moveKey{margin:18px 0 8px}
+.moveKey i{width:18px;height:14px;border-radius:2px}
+.moveKey i:nth-of-type(2){margin-left:10px}
+.moveMap{display:flex;gap:1px;min-height:44px;cursor:pointer}
+.moveMap i{flex:1;min-width:0;position:relative}
+.moveMap .start{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+.moveMap .seen:after{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border-inline:6px solid transparent;border-bottom:7px solid var(--ink)}
+.moves .yes{background:#148161}
+.moves .no{background:repeating-linear-gradient(-45deg,#ffe3c8 0 4px,#cc6e2b 4px 6px)}
+.rangeEnds{justify-content:space-between;margin:10px 0 12px}
+.moves label{font-weight:700}
+#peakValue{font-size:23px;padding-left:8px}
+#newPeak{display:block;margin:6px 0 11px}
+#moveProof{background:var(--soft);margin:14px 0 0;border-radius:10px;padding:12px 15px;font-variant-numeric:tabular-nums}
+#moveProof p{margin:4px 0 0}
+#moveAnswer:focus{outline:none}
+#moveAnswer:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:4px}
+.moveMap i{pointer-events:none}
+.moves .rangeEnds span{font-weight:700}
+.moveMap:has(i:only-child){cursor:default}
+@media(max-width:520px){#moveOptions:not([hidden]){display:grid;grid-template-columns:1fr 1fr}.moveKey{font-size:13px;gap:5px}.moveMap{gap:0}}
+@media print{
+  .moves{display:none}
+  /* A draft never prints the student's choices, even with background graphics on. */
+  #lab:not(:has(.review)) #answer input{display:none}
+  #lab:not(:has(.review)) #answer label{background:white;border-color:#aaa}
+  #lab:not(:has(.review)) #answer label::before{content:"";width:12pt;height:12pt;border:1pt solid black}
+  #lab:not(:has(.review)) #review,#lab:has(.review) .writing{display:none}
+  .ruled{height:51mm;margin:1mm 0 5mm;display:grid;grid-template-rows:repeat(5,1fr)}
+  .ruled span{border-bottom:1px solid #a3aca9}
+  #answer label{margin-bottom:4px}
+  .intro{font-size:11pt}
+  .review{line-height:1.25}
+  .review p{font-size:10.5pt;margin:4px 0;padding-block:2px}
+  .review .bounds{padding:5px 8px}
+  #review:not(:empty){margin-top:10px}
+  .review .examples{margin:4px 0}
+  .examples button:not(#lang){min-height:0;padding:4px 8px}
+  #witness caption{margin-bottom:3px}
+  .review .moveCopy{display:block;border-top:1px solid #999;font-size:10.5pt;padding-top:6px;margin:6px 0 0}
+}
+@media screen{.moveCopy{display:none}}

@@ -7,14 +7,14 @@ const t=(en,vn)=>vi?vn:en
 const names=k=>({a:t('A leads','A cao hơn'),t:t('Tie','Bằng nhau'),b:t('B leads','B cao hơn')})[k]
 const addr=()=>location.href.split('#')[0]+'#'+(vi?'vi':'en')+'-'+data.join('-')
 let work
-const newWork=()=>({inputs:['',''],shown:false,rows:{},before:null})
+const newWork=()=>({inputs:['',''],shown:false,rows:{},before:null,move:null,inspect:null})
 function prove(s){
   return `<details id="proof">
     <summary>${t('Build your own evidence','Tự lập bảng để chứng minh')}</summary>
     <p>${t('Enter how many peak trips arrived on time. Keep both daily totals fixed. Find a different table for each result you claim.','Nhập số chuyến cao điểm đúng giờ. Giữ nguyên tổng mỗi tuyến. Hãy lập một bảng cho mỗi kết quả em chọn.')}</p>
     <form id="tryCounts" novalidate>
       ${['a','b'].map(k=>`<label>${t('Line','Tuyến')} ${k.toUpperCase()} · ${t('out of','trên')} ${s[k].peak}
-        <input inputmode="numeric" autocomplete="off" maxlength="3" aria-describedby="tryResult"></label>`).join('')}
+        <input inputmode="numeric" autocomplete="off" maxlength="16" aria-describedby="tryResult"></label>`).join('')}
       <button class="solid">${t('Test this table','Thử bảng này')}</button>
     </form>
     <div id="tryResult" role="status" aria-atomic="true"></div>
@@ -158,7 +158,11 @@ function draw(){
   <span role="status" id="status"></span></div>
   <input id="link" aria-label="${t('Problem link','Liên kết đề')}" readonly hidden>
   <p class="fine">${t('Each link contains the six counts and language. Your choices stay on this page.','Mỗi liên kết chứa sáu số liệu và ngôn ngữ. Lựa chọn chỉ lưu tạm trên trang này.')}</p>
-  <section class="writing">${t('Show your work. Give the peak and off-peak counts for each possible result. Rule out the others.','Ghi cách làm. Cho số chuyến đúng giờ hai khung cho mỗi kết quả có thể xảy ra. Giải thích vì sao loại các kết quả khác.')}</section>`
+  <section class="writing"><strong>1 · </strong>${t('Show your work. Give the peak and off-peak counts for each possible result. Rule out the others.','Ghi cách làm. Cho số chuyến đúng giờ hai khung cho mỗi kết quả có thể xảy ra. Giải thích vì sao loại các kết quả khác.')}
+  <div class="ruled" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <strong>2 · </strong>${t('Keep line A fixed. Move trips between the two periods on B, keeping both daily totals and 1–150 trips in each period. What is the smallest move that changes whether a tie is possible? Show a new table or explain why no move works.',
+  'Giữ nguyên tuyến A. Chuyển chuyến của B giữa hai khung, giữ cả hai tổng trong ngày và 1–150 chuyến mỗi khung. Cần đổi giờ ít nhất mấy chuyến để đổi kết luận về khả năng hòa? Lập bảng mới hoặc giải thích vì sao không thể.')}
+  <div class="ruled" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></section>`
   drawProof(s)
   if(checked)review(false)
   else if(first){
@@ -187,8 +191,8 @@ function explanation(s){
     <p>${reason}</p>
     ${tieReason(s)}
     <p class="prior">${t('Tables built before the first check','Bảng đã lập trước lần kiểm tra đầu')} · ${work.before.map(names).join(', ')||t('None yet','Chưa có')}</p>
-    <h3>${s.pairs} ${t('possible count tables','bảng số liệu hợp lệ')}</h3>
-    <p>${t('Counts describe possibilities. They give no odds. Choose a result to see one example.','Số bảng chỉ cho biết các khả năng, không cho biết xác suất. Chọn kết quả để xem ví dụ.')}</p>
+    <h3>${s.pairs} ${t(s.pairs===1?'possible count table':'possible count tables','bảng số liệu hợp lệ')}</h3>
+    <p>${t('Counts describe possibilities. They give no odds. Each result with a positive count has an example.','Số bảng chỉ cho biết các khả năng, không cho biết xác suất. Mỗi kết quả có số bảng lớn hơn 0 đều có ví dụ.')}</p>
     <div class="examples">${keys.map(k=>`<button data-show="${k}" aria-pressed="${k===example}" ${s.counts[k]?'':'disabled'}>${names(k)} · ${s.counts[k]}</button>`).join('')}</div>
     <div id="witness" aria-live="polite"></div>
   </div>`
@@ -199,6 +203,103 @@ function show(s){
   <tbody>${['a','b'].map((k,i)=>`<tr><th scope="row">${k.toUpperCase()}</th><td><b>${[x,y][i]}/${s[k].peak}</b></td><td>${s[k].total-[x,y][i]}/${s[k].quiet}</td><td>${s[k].total}/${s[k].peak+s[k].quiet}</td></tr>`).join('')}</tbody></table>
   <p>${t('Compare by cross multiplication','So sánh bằng nhân chéo')} · ${x} × ${s.b.peak} = ${x*s.b.peak} ${example==='a'?'&gt;':example==='b'?'&lt;':'='} ${y*s.a.peak} = ${y} × ${s.a.peak}</p>`
 }
+// This transfer question is independent of the original choices.
+// Printing and switching languages must retain the first prediction.
+function moveOptions(){
+  return {
+    one:t('1 trip','1 chuyến'),two:t('2 trips','2 chuyến'),
+    more:t('3 or more','Từ 3 chuyến'),never:t('Impossible','Không thể')
+  }
+}
+function moveMarkup(s){
+  const canTie=!!s.counts.t
+  const question=canTie?t('How few trips would rule out a tie?','Đổi ít nhất mấy chuyến để không thể hòa?'):
+    t('How few trips would allow a tie?','Đổi ít nhất mấy chuyến để có thể hòa?')
+  const prompt=t('Move B trips between peak and off-peak. Keep A fixed. Preserve the number of trips and on-time arrivals per day, with 1–150 trips per period.',
+    'Đổi giờ chạy của tuyến B giữa hai khung. Giữ nguyên lịch A, tổng số chuyến và số chuyến đúng giờ cả ngày của từng tuyến. Mỗi khung có 1–150 chuyến.')
+  return '<section class="moves" aria-labelledby="moveTitle"><div class="eyebrow">'+t('One more question','Thử thêm một câu')+
+    '</div><h2 id="moveTitle">'+question+'</h2><p>'+prompt+'</p>'+
+    '<div id="moveOptions" role="group" aria-labelledby="moveTitle">'+
+    Object.entries(moveOptions()).map(([k,title])=>'<button data-guess="'+k+'">'+title+'</button>').join('')+
+    '</div><div id="moveReview"></div></section>'
+}
+function moveChart(focus=false){
+  if(!work.move)return
+  const s=RouteLab.reschedule(data), options=moveOptions()
+  const {minimum:m,closest,now,rows}=s
+  const answer=m===null?'never':m===1?'one':m===2?'two':'more'
+  const echoed=work.move===answer?t('Correct','Đúng'):t('Revisit','Xem lại')
+  const changes=closest.map(r=>r.peak).join(t(' or ',' hoặc '))
+  const summary=rows.length===1?t('Only one timetable fits. No trip can move.','Chỉ có một lịch hợp lệ. Không thể đổi giờ chuyến nào.'):
+    m===null?t('No allowed timetable changes whether a tie is possible.','Không lịch hợp lệ nào làm thay đổi khả năng hòa.'):
+    t('Minimum moves','Số chuyến ít nhất')+' · '+m+'. '+t('B at peak','Số chuyến cao điểm của B')+' '+now.peak+' → '+changes+'.'
+  const wrap=get('moveReview')
+  get('moveOptions').hidden=true
+  if(work.inspect==null)work.inspect=closest[0]?.peak??now.peak
+  const first=rows[0].peak, last=rows.at(-1).peak
+  const legend=t('A tie is possible','Có thể hòa')
+  const density=rows.map(r=>'<i class="'+(r.equal?'yes':'no')+(r.peak===now.peak?' start':'')+'"></i>').join('')
+  wrap.innerHTML='<h3 id="moveAnswer" tabindex="-1">'+summary+'</h3>'+
+    '<p class="saved">'+t('First prediction','Dự đoán đầu tiên')+' · '+options[work.move]+' · '+echoed+'</p>'+
+    '<p>'+t('B peak trips tested','Số chuyến cao điểm của B đã xét')+' · '+first+(first===last?'':'–'+last)+'. '+
+    (first===last?t('Both periods are at the same limit.','Cả hai khung đều ở cùng một giới hạn.'):
+      t('Each column is a timetable. The outline marks the original. Tap a column or use the slider.','Mỗi cột là một lịch. Viền đậm chỉ lịch gốc. Chạm vào cột hoặc kéo thanh trượt.'))+'</p>'+
+    '<div class="moveKey"><i class="yes"></i>'+legend+' <i class="no"></i>'+t('No tie','Không thể hòa')+'</div>'+
+    '<div class="moveMap" aria-hidden="true">'+density+'</div>'+
+    '<div class="rangeEnds" aria-hidden="true"><span>'+first+'</span><span>'+(first===last?'':last)+'</span></div>'+
+    '<label for="newPeak">'+t('Inspect B at peak','Xem số chuyến cao điểm của B')+' <output id="peakValue" for="newPeak"></output></label>'+
+    '<input type="range" min="'+first+'" max="'+last+'" value="'+work.inspect+'" id="newPeak" '+(first===last?'disabled':'')+'>'+
+    '<div class="moveShortcuts"><button data-peak="'+now.peak+'">'+t('Original','Lịch cũ')+'</button>'+
+    closest.map(r=>'<button data-peak="'+r.peak+'">'+t('Nearest','Gần nhất')+' · '+r.peak+'</button>').join('')+'</div>'+
+    '<div id="moveProof" role="status" aria-atomic="true"></div>'
+  const inspect=p=>{
+    const r=rows[p-first]
+    work.inspect=p
+    get('newPeak').value=p
+    get('peakValue').textContent=p
+    const state=r.equal?legend:t('No tie','Không thể hòa')
+    get('newPeak').setAttribute('aria-valuetext',p+' · '+state)
+    const columns=wrap.querySelector('.moveMap')
+    columns.querySelector('.seen')?.classList.remove('seen')
+    columns.children[p-first].classList.add('seen')
+    wrap.querySelectorAll('[data-peak]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.peak===p)))
+    const [x,y]=r.witness||[]
+    const {lo,hi,dx,dy}=r.proof
+    const proof=r.equal?
+      t('Peak','Cao điểm')+' · A '+x+'/'+s.a.peak+' = B '+y+'/'+p+'. '+t('Off-peak','Thấp điểm')+' · A '+(s.a.total-x)+'/'+s.a.quiet+', B '+(s.b.total-y)+'/'+r.quiet+'.':
+      t('Equal rates need peak counts','Để hòa cần số chuyến đúng giờ cao điểm')+' '+dx+' × k '+t('and','và')+' '+dy+' × k. '+
+      t('The totals force','Hai tổng buộc')+' k ≥ '+lo+' '+t('and','và')+' k ≤ '+hi+'.'
+    get('moveProof').innerHTML='<b>'+state+' · B '+p+' '+t('peak','cao điểm')+' / '+r.quiet+' '+t('off-peak','thấp điểm')+'</b><p>'+proof+'</p>'
+  }
+  get('newPeak').oninput=e=>inspect(+e.target.value)
+  const map=wrap.querySelector('.moveMap')
+  map.onclick=e=>{
+    const rect=map.getBoundingClientRect()
+    const index=Math.min(rows.length-1,Math.max(0,Math.floor(rows.length*(e.clientX-rect.left)/rect.width)))
+    inspect(rows[index].peak)
+  }
+  wrap.querySelectorAll('[data-peak]').forEach(b=>b.onclick=()=>inspect(+b.dataset.peak))
+  inspect(work.inspect)
+  let copy=get('moveCopy')
+  if(!copy){
+    copy=document.createElement('p')
+    copy.id='moveCopy'
+    copy.className='moveCopy'
+    get('witness').after(copy)
+  }
+  const goal=now.equal?t('Rule out a tie','Loại khả năng hòa'):t('Allow a tie','Cho phép hòa')
+  const near=closest[0]
+  let evidence=''
+  if(near?.equal){
+    const [a,b]=near.witness
+    evidence=' '+t('Peak','Cao điểm')+' · A '+a+'/'+s.a.peak+' = B '+b+'/'+near.peak+'.'
+  }else if(near){
+    evidence=' '+t('At','Với')+' B = '+near.peak+', k ≥ '+near.proof.lo+' '+t('and','và')+' k ≤ '+near.proof.hi+'.'
+  }
+  copy.textContent=goal+' · '+wrap.querySelector('.saved').textContent+' · '+summary+evidence
+  if(focus)get('moveAnswer').focus()
+}
+
 function review(focus){
   checked=true
   get('paper').disabled=false
@@ -209,7 +310,8 @@ function review(focus){
     work.before=keys.filter(k=>work.rows[k])
   }
   if(!example||focus) example=keys.find(k=>s.counts[k]&&!selected.includes(k))||keys.find(k=>s.counts[k])
-  get('review').innerHTML=explanation(s)
+  get('review').innerHTML=explanation(s)+moveMarkup(s)
+  moveChart()
   show(s)
   if(focus) get('feedback').focus()
 }
@@ -254,6 +356,7 @@ get('lab').addEventListener('submit',e=>{
 get('lab').addEventListener('click',async e=>{
   const el=e.target.closest('button')
   if(!el)return
+  if(el.dataset.guess&&!work.move){work.move=el.dataset.guess;moveChart(true);return}
   if(el.dataset.case!==undefined)pick(samples[Number(el.dataset.case)])
   if(el.dataset.show){
     example=el.dataset.show

@@ -92,3 +92,19 @@ test('Both checks hide the winner and separate reasoning from calculation',()=>{
   assert.throws(()=>diagnose(probe,'',key[i]))
  })
 })
+
+test('archive transfer changes leader exactly once across all 101 map shares',()=>{
+  const {archive}=require('./model.js')
+  assert.deepEqual(archive,[[14,20,3,5],[2,5,18,20]])
+  for(let p=0;p<=100;p++){
+    const {a,b,winner}=compare(archive,p)
+    assert.deepEqual([a.raw,b.raw],[68,80])
+    assert.equal(a.matched,(600+p)/10)
+    assert.equal(b.matched,(180-p)/2)
+    assert.equal(winner,p<50?'b':p>50?'a':'tie')
+  }
+})
+test('sparse and non-integer rows cannot contaminate the percentage display',()=>{
+  assert.throws(()=>measure([,20,3,5],50),TypeError)
+  assert.throws(()=>measure([1.5,20,3,5],50),TypeError)
+})

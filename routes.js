@@ -69,7 +69,28 @@
     }
     return {values}
   }
-  const api={samples,solve,unpack,attempt,ties,readProblem}
+  // Hold A and B's daily margins fixed. Test all legal peak allocations of B.
+  // Removing a tie means that no feasible on-time allocation can tie.
+  function reschedule(values) {
+    const {a,b}=solve(values)
+    const n=b.peak+b.quiet
+    const rows=[]
+    for(let p=Math.max(1,n-150);p<=Math.min(150,n-1);p++){
+      const row=limits([b.total,p,n-p])
+      const proof=ties({a,b:row})
+      const equal=proof.count>0
+      rows.push({
+        peak:p,quiet:n-p,moves:Math.abs(p-b.peak),equal,proof,
+        witness:equal?[proof.dx*proof.lo,proof.dy*proof.lo]:null
+      })
+    }
+    const now=rows.find(r=>r.peak===b.peak)
+    const changed=rows.filter(r=>r.equal!==now.equal)
+      .sort((l,r)=>l.moves-r.moves || l.peak-r.peak)
+    const minimum=changed.length?changed[0].moves:null
+    return {a,b,now,rows,minimum,closest:changed.filter(r=>r.moves===minimum)}
+  }
+  const api={reschedule,samples,solve,unpack,attempt,ties,readProblem}
   if(typeof module!=='undefined' && module.exports) module.exports=api
   else root.RouteLab=api
 })(globalThis)

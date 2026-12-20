@@ -87,3 +87,25 @@ Before giving out the link, print blank sheets for two cases. Score the first re
 In case 2, ask the student to build peak counts (1, 1), then repair the first broken constraint without changing a daily total. The two valid repairs (1, 2) and (1, 3) give opposite winners. Ask why a tie still fails. If the peak denominators are p and q, divide them by their greatest common divisor g. Every equal pair of counts must be (p/g, q/g) times one integer k. Intersect the two allowed ranges for k. For 2 and 5, only (0, 0) and (2, 5) could tie, and neither fits.
 
 The review preserves the outcomes built before the learner first checked their choices. A correct selection with no tables could mean mental calculation or a guess. Ask for a construction before interpreting it. For a fresh transfer question, swap the lines and ask the student to repair the schedule on paper. No response is sent to a teacher or stored after reload.
+
+## A one-trip change · 3 minutes
+
+Use [case 2](https://qhuynguyen0812-cyber.github.io/mixshift/challenge.html#en-5-2-4-3-5-1). Ask how many departures on B must change time slots to make a tie possible. Keep A fixed. Keep B at six departures and three on-time trips. Count a move in either direction as one. Students predict the minimum before seeing the map.
+
+Move one trip from peak to off-peak. The new peak counts can be A 1/2 and B 2/4, with A 4/4 and B 1/2 off-peak. Add each row back up. Zero moves cannot work because B originally had only 2/5 and 3/5 available. A worked example proves possibility, and ruling out zero proves minimality.
+
+* If the student says the overlapping intervals are enough, ask them to write the numerator for half of five trips.
+* If the student only checks one direction, try [two equally close timetables](https://qhuynguyen0812-cyber.github.io/mixshift/challenge.html#en-2-2-1-2-3-7). B can move from three peak trips to either two or four.
+* A fixed timetable is possible too. At 300 trips on B, the limit of 150 in either slot forces exactly one split. Ask the learner what the slider should do.
+
+## A week later · 4 minutes
+
+[Archive shift](https://qhuynguyen0812-cyber.github.io/mixshift/archive.html#en) can be printed at any point. Cover Part 2. Collect a decision and a reason before revealing the counts. Work independently, without the slider. Then compare the three explanations with the key. These prompts can be read aloud.
+
+| Give one point when the learner… | Sample evidence | If missing, ask… |
+| --- | --- | --- |
+| Identifies the information needed | Each team's number of maps and on-time maps. The totals alone cannot decide. A wins on maps, 14/20 versus 2/5. | Which items count in the denominator? |
+| Weights both teams consistently | At 30% maps, A gets 63% and B 75%, with both calculations shown. | Does the remaining 70% represent the same thing in both rows? |
+| Refutes the universal claim and explains a tie | At 70% maps A reaches 67% and B 55%. The 30-point gaps pull in opposite directions and cancel at 50%. | Which team wins when every item is a photo? What about all maps? |
+
+Mark omitted responses separately. The first check, the immediate exercise and the archive task use different data. Compare the reasons given, including the number of complete responses. Avoid treating a difference of scores as an effect of instruction. In a future pilot, look for students who get the arithmetic right on both checks yet still choose B from the totals. If this happens, start the next lesson by asking them for two possible tables with opposing winners. Record only anonymous class counts. No classroom data have been collected.

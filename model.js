@@ -2,7 +2,7 @@
 (function (root) {
   'use strict'
   function measure(row, share) {
-    if (!Array.isArray(row) || row.length !== 4 || !row.every(Number.isSafeInteger))
+    if (!Array.isArray(row) || row.length !== 4 || !Array.from(row).every(Number.isSafeInteger))
       throw new TypeError('Use four integer counts')
     const [x, n, y, m] = row
     if (n <= 0 || m <= 0 || n > 100000 || m > 100000 || x < 0 || y < 0 || x > n || y > m)
@@ -66,7 +66,8 @@
     })
     return {inference:pick==='u',grades}
   }
-  const api = {bus, measure, compare, sets, redistribute, probes, diagnose}
+  const archive=[[14,20,3,5],[2,5,18,20]]
+  const api = {bus, archive, measure, compare, sets, redistribute, probes, diagnose}
   if (typeof module !== 'undefined' && module.exports) module.exports = api
   else root.MixModel = api
 })(globalThis)

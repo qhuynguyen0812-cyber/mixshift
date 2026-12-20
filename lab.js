@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id)
 const {bus,compare,sets} = MixModel
 let vi = navigator.language.startsWith('vi'), page = 0, form = 0, mix = 50
-let guess, firstGuess, split, explanation, marks = [], errors = []
+let guess, firstGuess, split, explanation, marks = [], errors = [], latest = null
 const t = (en,vn) => vi ? vn : en
 const pct = n => Number(n.toFixed(2)).toLocaleString(vi?'vi-VN':'en-US')+'%'
 const label = key => ({a:'A',b:'B',tie:t('Tie','Bằng nhau'),u:t('Not enough information','Chưa đủ thông tin')})[key]
@@ -129,6 +129,7 @@ function apply(){
   <p>${t('Before comparing two rates, check which groups are in the denominators. Use the actual mix for a historical total and a shared mix for a matched comparison.','Trước khi so tỷ lệ, hãy xem các nhóm trong mẫu số. Dùng cơ cấu thực tế để mô tả quá khứ và cơ cấu chung để so sánh cùng điều kiện.')}</p>
   <p>${t('Can we claim the bus line caused the difference? What else might matter?','Có thể kết luận tuyến xe là nguyên nhân tạo ra khác biệt không? Còn yếu tố nào khác?')}</p>
   ${probes.length===1?'<p>'+probeButton()+'</p>':''}
+  <p><a class="proof" target="_blank" rel="noopener" href="challenge.html#${vi?'vi':'en'}-5-2-4-3-5-1">${t('Can one trip make a tie possible? ↗','Đổi giờ một chuyến có thể tạo kết quả hòa? ↗')}</a></p>
   ${next(t('Print results','In kết quả'),true,'print')}
   <button class="back" data-action="again">${t('Try the other set','Thử bộ bài còn lại')}</button></article></div>`
  }
@@ -141,7 +142,7 @@ function apply(){
  <h2>${t('What rates would you expect?','Tỷ lệ dự kiến là bao nhiêu?')}</h2>
  <p>${t('Use the same mix for both. Enter percentages to one decimal place if needed.','Dùng cùng cơ cấu cho cả hai. Điền phần trăm, giữ một chữ số thập phân nếu cần.')}</p>
  <form id="exercise"><div class="fields">${['a','b'].map(k=>`<label>${label(k)} <input id="answer-${k}" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="?" value="${unlocked?pct(compare(item.pair,q)[k].matched).slice(0,-1):''}" ${unlocked?'readonly':''}> %</label>`).join('')}</div>
- <div id="hint" role="status">${marks[itemIndex]?feedback(item):''}</div>
+ <div id="hint" role="status">${latest===false?invalidRate():marks[itemIndex]?feedback(item,unlocked?undefined:latest):''}</div>
  ${unlocked?next(itemIndex===2?t('See results','Xem kết quả'):t('Next case','Bài kế'),true,'item'):'<button class="primary">'+t('Check my rates','Kiểm tra')+'</button>'}
  </form>${itemIndex===0&&!marks.length?back():''}</article></div>`
 }
@@ -156,6 +157,7 @@ function feedback(item,current){
  }
  return (m.ok?t('Correct on the first try.','Đúng ngay lần đầu.'):t('Correct after revision.','Đã sửa đúng.'))+' '+t('Original','Ban đầu')+' '+pct(c.a.raw)+' / '+pct(c.b.raw)+'. '+t('Matched','Cùng cơ cấu')+' '+pct(c.a.matched)+' / '+pct(c.b.matched)+' · '+(c.winner==='tie'?label('tie'):label(c.winner)+t(' leads',' cao hơn'))+'.'
 }
+const invalidRate=()=>t('Use 0 to 100, with at most one decimal place.','Nhập từ 0 đến 100, tối đa một chữ số thập phân.')
 function check(e){
  e.preventDefault()
  if(unlocked)return
@@ -164,12 +166,14 @@ function check(e){
  for(const k of ['a','b']){
   const input=$('answer-'+k), v=input.value.trim().replace(',','.')
   if(!/^\d{1,3}(\.\d)?$/.test(v)||Number(v)>100){
-   $('hint').textContent=t('Use 0 to 100, with at most one decimal place.','Nhập từ 0 đến 100, tối đa một chữ số thập phân.')
+   latest=false
+   $('hint').textContent=invalidRate()
    input.focus();return
   }
   result[k]=Number(v)
   if(result[k]!==c[k].matched)result.ok=false
  }
+ latest=result
  if(!marks[itemIndex])marks.push(result)
  unlocked=result.ok
  if(unlocked){
@@ -284,6 +288,8 @@ function guide(){
  <h3>${t('In pairs · 4 min','Theo cặp · 4 phút')}</h3>
  <p>${t('One student defends B for the observed month. The other defends A for a rider who travels only at peak hours. Swap roles and compare a shared schedule. Ask why testing a single mix is insufficient.','Một bạn bảo vệ B cho tháng đã qua. Bạn kia bảo vệ A cho hành khách chỉ đi giờ cao điểm. Đổi vai và thử cùng lịch. Tại sao chỉ thử một tỷ trọng là chưa đủ?')}</p>
  <p><a class="proof" href="${$('create').href}" target="_blank" rel="noopener">${t('Create a problem with different trip counts ↗','Tự tạo bài với số chuyến khác ↗')}</a></p>
+ <p><a class="proof" target="_blank" rel="noopener" href="challenge.html#${vi?'vi':'en'}-5-2-4-3-5-1">${t('Try a schedule with no tie ↗','Thử một lịch không thể hòa ↗')}</a> ${t('After checking the first answer, ask for the fewest trips B must move to make a tie possible. Ask for a pair of equal fractions.','Sau khi kiểm tra, hỏi cần đổi giờ ít nhất mấy chuyến của B để có thể hòa. Yêu cầu học sinh nêu hai phân số bằng nhau.')}</p>
+ <p><a class="proof" href="archive.html#${vi?'vi':'en'}" target="_blank" rel="noopener">${t('One week later · Archive shift ↗','Sau một tuần · Ca trực thư viện ↗')}</a> ${t('Print the blank page. Cover Part 2 until learners commit to a choice. Use the key after collecting their explanations.','In đề trống. Che phần 2 đến khi từng bạn chọn xong. Đối chiếu đáp án sau khi thu phần giải thích.')}</p>
  <h3>${t('Exit check · 4 min','Đánh giá cuối giờ · 4 phút')}</h3>
  <p>${t('Use set 1 independently. Print the summary before resetting. Use set 2 another day. Score the explanation separately. Give one point each for naming the unequal mix, justifying the range with both endpoints, and naming a possible confounder such as weather.','Làm bộ 1 độc lập. In kết quả trước khi đặt lại. Hôm khác làm bộ 2. Chấm riêng phần giải thích. Mỗi ý một điểm nếu nêu được cơ cấu khác nhau, chứng minh khoảng chênh bằng hai đầu mút và chỉ ra yếu tố gây nhiễu như thời tiết.')}</p>
  <details><summary>${t('Teacher answer key','Đáp án cho giáo viên')}</summary>
@@ -296,7 +302,7 @@ function restart(other=false){
  form=other?1-form:0
  page=other?3:0
  if (!other){probes=[];firstGuess=guess=split=explanation=undefined;mix=50;errors=[]}
- itemIndex=0;marks=[];unlocked=false;draw()
+ itemIndex=0;marks=[];unlocked=false;latest=null;draw()
 }
 $('guide').onclick=guide
 $('lang').onclick=()=>{
@@ -329,7 +335,7 @@ document.addEventListener('click',e=>{
  if(action==='probe')openProbe()
  if(action==='next'){if(!page&&!firstGuess)firstGuess=guess;page++;draw()}
  if(action==='back'){page--;draw()}
- if(action==='item'){itemIndex++;unlocked=false;draw()}
+ if(action==='item'){itemIndex++;unlocked=false;latest=null;draw()}
  if(action==='again')restart(true)
  if(action==='reset')restart()
  if(action==='print')window.print()

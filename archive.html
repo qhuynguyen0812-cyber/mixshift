@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Mixshift · Archive shift</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="archive.css">
+<header><div class="nav">
+  <a class="brand" href="./index.html">← Mixshift</a>
+  <div class="navtools"><button id="lang" type="button">Tiếng Việt</button><button id="paper" type="button">Print</button></div>
+</div></header>
+<main>
+  <p id="stage" class="eyebrow"></p>
+  <h1 id="title"></h1>
+  <p id="intro" class="intro"></p>
+  <section id="part1">
+    <h2 id="choose"></h2>
+    <div id="totals"></div>
+    <fieldset id="answer"><legend id="question"></legend><div id="options"></div></fieldset>
+    <p class="onlyPaper" id="fold"></p>
+    <button class="primary" id="continue" disabled></button>
+  </section>
+  <section id="part2" hidden>
+    <h2 tabindex="-1" id="split"></h2>
+    <table><caption id="cap"></caption><thead id="cols"></thead><tbody id="counts"></tbody></table>
+    <p id="assume"></p>
+    <ol id="prompts"></ol>
+    <button class="primary" id="reveal"></button>
+  </section>
+  <section id="key" hidden>
+    <h2 id="keyTitle" tabindex="-1"></h2>
+    <p id="firstChoice"></p>
+    <ol id="rubric"></ol>
+    <div class="plot">
+      <label for="share" id="shared"></label> <output id="ratio" for="share"></output>
+      <input type="range" min="0" max="100" value="30" step="1" id="share">
+      <div id="shortcuts" class="preset"><button data-value="0">0%</button><button data-value="30">30%</button><button data-value="50">50%</button><button data-value="70">70%</button><button data-value="100">100%</button></div>
+      <div id="chart"></div><p id="finding" role="status"></p>
+    </div>
+    <p id="debrief"></p>
+  </section>
+  <p class="micro" id="privacy"></p>
+</main>
+<noscript>Open this page with JavaScript enabled to print the exercise.</noscript>
+<script src="model.js?v=maps1"></script>
+<script src="archive.js"></script>
+</html>
