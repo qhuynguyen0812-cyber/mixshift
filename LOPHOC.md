@@ -18,7 +18,7 @@ Một tuần sau có thể dùng bộ thứ hai trên giấy. Xem đáp án tron
 
 ## Kiểm tra hai lần với hai bối cảnh
 
-Trước khi dự đoán, chọn **Trước bài · 2 phút** ở dưới bảng xe buýt. Trả lời dựa vào số tổng rồi tính hai tỷ lệ. Sau ba bài vận dụng, chọn **Sau bài · 2 phút** ở trang kết quả. Hãy so sánh trước khi tải lại hay đặt lại bài. Đóng cửa sổ giữa chừng sẽ bỏ lần làm dở.
+Trước khi dự đoán, chọn **Trước bài · 2 phút** ở dưới bảng xe buýt. Trả lời dựa vào số tổng rồi tính hai tỷ lệ. Sau ba bài vận dụng, chọn **Sau bài · 2 phút** ở trang kết quả. Hãy so sánh trước khi tải lại hay đặt lại bài. Đóng khung làm bài vẫn giữ lựa chọn đầu và số đã nhập trong thẻ. Khi bảng chi tiết của xe buýt đã hiện, không thể quay lại làm bài trước giờ học.
 
 | Bài | Tổng A / B | Tỷ trọng đơn lớn | Cùng cơ cấu A / B |
 | --- | --- | --- | --- |
@@ -72,3 +72,11 @@ In [Ca trực thư viện](https://qhuynguyen0812-cyber.github.io/mixshift/archi
 | Bác bỏ kết luận “B luôn hơn” và giải thích khi hòa | Khi bản đồ chiếm 70%, A đạt 67%, B đạt 55%. Hai chênh lệch ngược chiều cùng bằng 30 điểm phần trăm nên triệt tiêu ở tỷ trọng 50%. | Nếu chỉ có ảnh thì ai hơn? Nếu chỉ có bản đồ thì sao? |
 
 Ghi riêng câu bỏ trống. So sánh cách giải thích và số bài làm đủ ý. Đề trước bài học, cuối buổi và sau một tuần dùng số liệu khác nhau, nên chênh lệch điểm chưa chứng minh được hiệu quả của bài học. Khi dạy thử, đếm xem bao nhiêu bạn tính đúng cả hai lần nhưng vẫn chọn B chỉ từ số tổng. Nếu còn nhầm, mở đầu buổi sau bằng yêu cầu lập hai bảng giữ nguyên tổng nhưng khác bên thắng. Chỉ ghi số lượng ẩn danh của cả lớp. Chưa có dữ liệu thực nghiệm.
+
+## Lớp cần luyện thêm phần nào?
+
+Mở [bảng tổng hợp](https://qhuynguyen0812-cyber.github.io/mixshift/teacher.html#vi) và bấm **Thử lớp mẫu**. Trong tám phiếu mô phỏng, cả trước và sau đều có bốn bạn tính đúng hai tỷ lệ. Chỉ ba bạn đúng cả hai lần. Một bạn chỉ đúng lần đầu, một bạn khác chỉ đúng lần sau. Hỏi các bạn chọn trọng số thế nào. Số bạn nhận ra còn thiếu dữ kiện tăng từ bốn lên bảy trong ví dụ.
+
+Nếu dùng trên lớp, dành thêm bốn phút cho hai bài tự chọn. Giáo viên mở **Giáo viên → Mở bảng tổng hợp lớp** trên thiết bị riêng. Trong màn hình so sánh sau hai bài, mỗi bạn có thể mở **Phiếu lớp** và chép hai nhãn lên một mảnh giấy, không ghi tên. Bỏ qua phiếu thiếu. Trong **Lớp của tôi**, chọn hai nhãn của một phiếu, bấm **Thêm cặp bài** rồi để riêng phiếu đó. Hai bạn có thể có nhãn trùng nhau. **Hoàn tác** chỉ bỏ lần thêm cuối cùng.
+
+Phiếu tách khả năng nhận ra thiếu dữ kiện khỏi việc tính đúng cả hai tỷ lệ. Hãy hỏi cách làm vì học sinh có thể đoán đúng. In hoặc xuất bảng tổng trước khi đóng thẻ. Hai đề khác nhau nên thay đổi chưa chứng minh tác dụng của bài học. Nhóm quá ít người vẫn có thể bị nhận diện. Chỉ dùng bảng trong lớp.

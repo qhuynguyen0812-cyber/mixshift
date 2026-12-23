@@ -193,3 +193,15 @@ section.note+section.note{margin-top:12px}
 #sheetTitle{overflow-wrap:anywhere}
 #create{text-decoration:none;display:inline-flex;align-items:center;font-weight:650}
 @media print{#create{display:none}}
+
+.classSlip{margin:18px 0 14px;padding:14px 18px;border-radius:14px;background:#fffefa;border:1px dashed #58786e}
+.classSlip summary{font-weight:700;color:#105642;min-height:42px;line-height:1.4;padding:8px 0;cursor:pointer}
+.classSlip p{font-size:15px}
+.slipPair{display:grid;grid-template-columns:1fr 1fr;border:1px solid #b7cbbf;border-radius:10px;background:#ecf6ea}
+.slipPair>div{padding:13px}
+.slipPair>div+div{border-left:1px dashed #769082}
+.slipPair small,.slipPair strong{display:block}
+.slipPair strong{font-size:20px;line-height:1.3;margin-top:6px}
+.classBoard{color:white;background:#113632;border-radius:12px;padding:13px 16px;text-decoration:none;text-align:center;font-weight:700}
+.classBoard:hover{background:#10604d;color:white}
+@media (max-width:480px){.slipPair{grid-template-columns:1fr}.slipPair>div+div{border-left:0;border-top:1px dashed #769082}.slipPair>div{padding:9px 13px}.classSlip{padding:10px 12px}}

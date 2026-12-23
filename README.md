@@ -6,6 +6,12 @@ Open `index.html` in a modern browser. Choose **Tiếng Việt** for Vietnamese.
 
 ![Two bus lines arrive at Central Station with different monthly totals](images/commute.png)
 
+## What should the class practice next?
+
+[Open the class tally](https://qhuynguyen0812-cyber.github.io/mixshift/teacher.html#en) and select **Try example**. Of eight simulated slips, four show correct calculations on each check. Only three show correct calculations twice. One learner got both rates right only before, one only after. Ask how they chose the weights. The evidence count changed from four to seven.
+
+![Simulated paired checks in the teacher view](images/class-example.png)
+
 ## Can the conclusion survive one changed trip?
 
 [Start with only the totals](https://qhuynguyen0812-cyber.github.io/mixshift/) · [Try the one-trip puzzle](https://qhuynguyen0812-cyber.github.io/mixshift/challenge.html#en-5-2-4-3-5-1) · [Print the delayed check](https://qhuynguyen0812-cyber.github.io/mixshift/archive.html#en) · [Bài sau một tuần](https://qhuynguyen0812-cyber.github.io/mixshift/archive.html#vi)
@@ -39,7 +45,7 @@ A commuter sees two percentages on a board. A ran on time on 67 of 100 trips, B 
 
 ## Check understanding before and after
 
-Choose **Before · 2 min check** below the bus board. A kitchen problem records a choice and two rates in memory. After three practice cases, try the workshop check. The side-by-side review keeps reasoning and arithmetic separate. It flags answers that happen to match a simple average, the original total or reversed weights. Ask the student how they got there. Closing an unfinished check discards it. Reloading or restarting clears both checks.
+Choose **Before · 2 min check** below the bus board. A kitchen problem records a choice and two rates in memory. After three practice cases, try the workshop check. The side-by-side review keeps reasoning and arithmetic separate. It flags answers that happen to match a simple average, the original total or reversed weights. Ask the student how they got there. Closing a check keeps the first choice and any typed rates in this tab. The first check locks when the timetable is revealed. Reloading or restarting clears both checks.
 
 On the timetable, open **Can the same totals tell another story?** Explore all 19 possible splits for B. Move the count from 10 to 12 to 13. The winner changes while both monthly totals hold steady. The [teacher guide](LESSON.md) and [Vietnamese guide](LOPHOC.md) include the answers and a question to ask next.
 
@@ -60,9 +66,9 @@ The endpoints bound every intermediate difference. This comparison holds observe
 
 [Teaching plan, alternative evidence and proposed evaluation](LESSON.md) · [Bản hướng dẫn tiếng Việt](LOPHOC.md)
 
-- Run `node --test check.cjs routes.test.cjs` with Node 22 or newer. The calculation module is independent of the interface. Tests cover all 101 bus mixes, impossible counts, exact comparisons, distinct timetables and an answer key for six new cases.
+- Run `node --test check.cjs routes.test.cjs tally.test.cjs` with Node 22 or newer. The calculation module is independent of the interface. Tests cover all 101 bus mixes, impossible counts, exact comparisons, distinct timetables and an answer key for six new cases.
 - The tests check 82,944 input sets against an independent enumeration of peak and off-peak counts for one to six trips in each period. They also test the tie formula and every feasible student table against the enumeration. They cover all seven nonempty sets of outcomes and a maximum of 22,801 tables per problem. An independent search checks 558,144 alternative schedules, including both nearest solutions in 3,957 cases. The archive example tests the predicted winner at every whole percentage.
-- For offline use, keep all three HTML files, the three stylesheets and the six JavaScript files together. Open index.html. The program keeps answers only in memory. Reloading clears them.
+- For offline use, keep all four HTML files, the four stylesheets and the eight JavaScript files together. Open index.html. The program keeps answers only in memory. Reloading clears them.
 - `scene.js` draws the street in SVG. `model.js` uses integer counts and BigInt cross-products for comparisons. `lab.js` handles the bilingual lesson, first attempts, decimal commas and the printable summary.
 - The teacher key is intentionally available. Use this as formative practice, outside high-stakes testing.
 

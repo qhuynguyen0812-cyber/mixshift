@@ -1,7 +1,7 @@
 'use strict'
 const $ = id => document.getElementById(id)
 const {bus,compare,sets} = MixModel
-let vi = navigator.language.startsWith('vi'), page = 0, form = 0, mix = 50
+let vi = location.hash==='#vi'||(location.hash!=='#en'&&navigator.language.startsWith('vi')), page = 0, form = 0, mix = 50
 let guess, firstGuess, split, explanation, marks = [], errors = [], latest = null
 const t = (en,vn) => vi ? vn : en
 const pct = n => Number(n.toFixed(2)).toLocaleString(vi?'vi-VN':'en-US')+'%'
@@ -20,7 +20,7 @@ function draw(focus=true) {
   $('create').textContent=t('Create a problem ↗','Tạo bài mới ↗')
   $('create').href='challenge.html#'+(vi?'vi':'en')+'-5-2-4-3-3-3'
   $('foot').textContent=t('Simulated data  /  Saved only on this screen','Dữ liệu mô phỏng  /  Chỉ lưu tạm trên trang này')
-  $('probeSlot').innerHTML=(page===0&&probes.length===0)||probes.length===2 ? probeButton() : ''
+  $('probeSlot').innerHTML=(page===0&&!firstGuess&&probes.length===0)||probes.length===2 ? probeButton() : ''
   $('method').textContent=t('How the math works','Cách tính')
   $('lesson').innerHTML=[predict,inspect,remix,apply][page]()
   if(page===2) updateMix()
@@ -212,17 +212,29 @@ function openProof(){
  document.querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>set(+b.dataset.swap))
  set(x)
 }
-let probes=[]
+let probes=[], draftCheck=null
+function slipMarkup(){
+ if(probes.length!==2)return ''
+ const names=vi?['Chưa đúng','Dữ kiện','Hai tỷ lệ','Cả hai']:['Neither','Evidence','Rates','Both']
+ const values=probes.map((response,i)=>names[MixTally.outcome(i,response)])
+ return `<details class="classSlip"><summary>${t('Class slip · optional','Phiếu lớp · tự chọn')}</summary>
+ <p>${t('If you choose to take part, copy these two labels on one slip. Leave your name off. No answers are sent.','Nếu muốn tham gia, hãy chép hai nhãn này lên cùng một phiếu, không ghi tên. Trang không gửi câu trả lời đi.')}</p>
+ <div class="slipPair">${values.map((v,i)=>`<div><small>${i?t('After · Workshop','Sau bài · Xưởng'):t('Before · Kitchen','Trước bài · Bếp')}</small><strong>${v}</strong></div>`).join('')}</div>
+ <p class="micro">${t('Evidence means you spotted missing information. Rates means both calculations were correct. Both means you did both.','Dữ kiện là nhận ra còn thiếu thông tin. Hai tỷ lệ là tính đúng cả hai phép tính. Cả hai là đạt cả hai tiêu chí.')}</p>
+ </details>`
+}
 function probeButton(){
  const caption=[t('Before · 2 min check','Trước bài · 2 phút'),t('After · 2 min check','Sau bài · 2 phút'),t('Compare both checks','So sánh hai lần')][probes.length]
  return `<button type="button" class="probeLink" data-action="probe">${caption} ↗</button>`
 }
 function openProbe(){
  const i=probes.length
+ if(i===0&&(page!==0||firstGuess))return
+ if(i===1&&(page!==3||itemIndex!==3))return
  const stage=[t('Before the lesson','Trước bài học'),t('After the lesson','Sau bài học'),t('Compare your thinking','So sánh cách suy luận')][i]
  if(i===2){
    panel(stage,`<p>${t('These are your first answers to two different problems. A change alone cannot show that the lesson caused it.','Đây là câu trả lời đầu tiên cho hai bài khác nhau. Chưa thể quy thay đổi cho bài học.')}</p>`+
-    probes.map((p,j)=>{
+    slipMarkup()+probes.map((p,j)=>{
       const q=MixModel.probes[j], c=compare(q.pair,q.share), d=MixModel.diagnose(q,p.pick,p.answers)
       const tips={correct:t('Correct','Đúng'),raw:t('Matches the historical total','Trùng tỷ lệ gộp'),mean:t('Matches an equal split','Trùng cách chia đều'),swapped:t('Matches the weights in reverse','Trùng cách đảo trọng số'),other:t('Recheck each weight','Kiểm tra lại trọng số')}
       return `<section class="note"><h3>${j+1} · ${j?t('Workshop','Xưởng'):t('Kitchen','Bếp')}</h3>
@@ -233,7 +245,8 @@ function openProbe(){
  }
  const q=MixModel.probes[i], c=compare(q.pair,q.share)
  const setting=i?t('Two workshops completed these orders on time.','Hai xưởng hoàn thành đúng hạn số đơn sau.'):t('Two kitchens completed these orders on time.','Hai bếp hoàn thành đúng hạn số đơn sau.')
- const p={}
+ // The first choice must survive closing the sheet once the split is visible.
+ const p=draftCheck??(draftCheck={})
  function render(){
   const chosen=!!p.pick
   const markup=`<p>${setting} <b>A · ${c.a.raw}/100 &nbsp; B · ${c.b.raw}/100</b></p>`+
@@ -253,6 +266,11 @@ function openProbe(){
    document.querySelectorAll('[data-probe]').forEach(b=>b.onclick=()=>{p.pick=b.dataset.probe;render()})
    return
   }
+  for(const k of ['a','b']){
+   const node=$('probe-'+k)
+   node.value=p[k]??''
+   node.oninput=()=>{p[k]=node.value}
+  }
   $('probeForm').onsubmit=e=>{
    e.preventDefault()
    const inputs=[$('probe-a'),$('probe-b')]
@@ -263,8 +281,9 @@ function openProbe(){
     inputs[bad].focus()
     return
    }
-   p.answers=values.map(Number)
-   probes.push(p)
+   if(p!==draftCheck||probes.length!==i)return
+   probes.push({pick:p.pick,answers:values.map(Number)})
+   draftCheck=null
    $('sheet').close()
    if(i===0){
     $('probeSlot').innerHTML=''
@@ -282,6 +301,8 @@ function openProbe(){
 function guide(){
  panel(t('A 10-minute lesson','Bài học 10 phút'),`<h3>${t('Goal · ages 14+','Mục tiêu · từ 14 tuổi')}</h3>
  <p>${t('Students will distinguish a historical total from a comparison under a shared mix and justify an answer with two weighted rates. They need fractions and percentages.','Người học phân biệt tỷ lệ thực tế với tỷ lệ cùng cơ cấu, rồi dùng hai tỷ lệ có trọng số để giải thích. Cần biết phân số và phần trăm.')}</p>
+ <a class="proof classBoard" target="_blank" rel="noopener" href="teacher.html#${vi?'vi':'en'}">${t('Open the class tally ↗','Mở bảng tổng hợp lớp ↗')}</a>
+ <p>${t('Try the eight simulated slips first. For a class, use only the two labels on each voluntary slip. No learner data is sent to the board.','Thử tám phiếu mẫu trước. Khi dạy, chỉ dùng hai nhãn trên mỗi phiếu tự nguyện. Trang học không gửi dữ liệu lên bảng.')}</p>
  <p>${t('Optional paired check. Before predicting, take the kitchen check below the bus board. At the end, take the workshop check. Compare the first answers before discussing the reasoning.','Bài kiểm tra hai lần tùy chọn. Trước khi dự đoán, làm bài về hai bếp dưới bảng xe buýt. Cuối bài làm bài về hai xưởng. So sánh câu trả lời ban đầu trước khi thảo luận.')}</p>
  <h3>${t('Before showing the split · 2 min','Trước khi xem chi tiết · 2 phút')}</h3>
  <p>${t('Ask for a silent prediction. What additional counts would you request? A correct guess without evidence is still a guess.','Yêu cầu từng bạn dự đoán. Cần biết thêm số liệu nào? Đoán đúng mà thiếu bằng chứng vẫn chỉ là đoán.')}</p>
@@ -301,15 +322,26 @@ function restart(other=false){
  if($('sheet').open)$('sheet').close()
  form=other?1-form:0
  page=other?3:0
- if (!other){probes=[];firstGuess=guess=split=explanation=undefined;mix=50;errors=[]}
+ if (!other){probes=[];draftCheck=null;firstGuess=guess=split=explanation=undefined;mix=50;errors=[]}
  itemIndex=0;marks=[];unlocked=false;latest=null;draw()
 }
 $('guide').onclick=guide
-$('lang').onclick=()=>{
+function chooseLanguage(nextLanguage){
+ if(nextLanguage===vi)return
  const vals=['a','b'].map(k=>$('answer-'+k)?.value)
- vi=!vi;draw(false)
+ vi=nextLanguage;draw(false)
  if(!unlocked)vals.forEach((v,i)=>{if(v)$('answer-'+(i?'b':'a')).value=v})
 }
+$('lang').onclick=()=>{
+ chooseLanguage(!vi)
+ location.hash=vi?'vi':'en'
+}
+window.addEventListener('hashchange',()=>{
+ if(['#vi','#en'].includes(location.hash)){
+  if($('sheet').open)$('sheet').close()
+  chooseLanguage(location.hash==='#vi')
+ }
+})
 $('reset').onclick=()=>panel(t('Restart the lesson?','Học lại từ đầu?'),'<p>'+t('This clears the answers on this page.','Các câu trả lời trên trang sẽ bị xóa.')+'</p>'+next(t('Restart','Học lại'),true,'reset'))
 $('method').onclick=()=>panel(t('How the math works','Cách tính'),`<p>${t('The raw rate counts every recorded trip once. For A, (48 + 19) ÷ (80 + 20) = 67%.','Tỷ lệ thực tế tính mỗi chuyến đã ghi nhận một lần. Tuyến A có (48 + 19) ÷ (80 + 20) = 67%.')}</p>
  <p>${t('For a shared rush-hour fraction p, multiply each rush-hour rate by p and each off-peak rate by 1 − p. Add the two products. Example at an even split, 0.5 × 60% + 0.5 × 95% = 77.5%.','Với tỷ trọng cao điểm p, nhân tỷ lệ cao điểm với p và tỷ lệ thấp điểm với 1 − p rồi cộng lại. Khi chia đều, 0,5 × 60% + 0,5 × 95% = 77,5%.')}</p>
@@ -333,7 +365,10 @@ document.addEventListener('click',e=>{
  }
  if(action==='proof')openProof()
  if(action==='probe')openProbe()
- if(action==='next'){if(!page&&!firstGuess)firstGuess=guess;page++;draw()}
+ if(action==='next'){
+  if(!page&&!firstGuess){firstGuess=guess;draftCheck=null}
+  page++;draw()
+ }
  if(action==='back'){page--;draw()}
  if(action==='item'){itemIndex++;unlocked=false;latest=null;draw()}
  if(action==='again')restart(true)

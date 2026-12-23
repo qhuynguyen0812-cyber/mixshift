@@ -57,7 +57,7 @@ If learners improve on calculation but still reverse every result, show the cont
 
 ## Two quick checks, one change of context
 
-Before starting the bus example, choose **Before · 2 min check** under the board. Choose using totals alone, then calculate two matched rates. Complete the lesson and three practice items. Choose **After · 2 min check** on the results screen. Compare the two attempts and ask which missing counts would have made a decision possible. Each check is optional. Finish both before resetting or reloading. An unfinished check is discarded when closed.
+Before starting the bus example, choose **Before · 2 min check** under the board. Choose using totals alone, then calculate two matched rates. Complete the lesson and three practice items. Choose **After · 2 min check** on the results screen. Compare the two attempts and ask which missing counts would have made a decision possible. Each check is optional. Finish both before resetting or reloading. Reopening a check preserves the first choice and any typed rates until the timetable is revealed or the lesson is restarted.
 
 | Context | Overall A / B | Large share | Matched A / B |
 | --- | --- | --- | --- |
@@ -109,3 +109,11 @@ Move one trip from peak to off-peak. The new peak counts can be A 1/2 and B 2/4,
 | Refutes the universal claim and explains a tie | At 70% maps A reaches 67% and B 55%. The 30-point gaps pull in opposite directions and cancel at 50%. | Which team wins when every item is a photo? What about all maps? |
 
 Mark omitted responses separately. The first check, the immediate exercise and the archive task use different data. Compare the reasons given, including the number of complete responses. Avoid treating a difference of scores as an effect of instruction. In a future pilot, look for students who get the arithmetic right on both checks yet still choose B from the totals. If this happens, start the next lesson by asking them for two possible tables with opposing winners. Record only anonymous class counts. No classroom data have been collected.
+
+## What should the class practice next?
+
+[Open the class tally](https://qhuynguyen0812-cyber.github.io/mixshift/teacher.html#en) and select **Try example**. Of eight simulated slips, four show correct calculations on each check. Only three show correct calculations twice. One learner got both rates right only before, one only after. Ask how they chose the weights. The evidence count changed from four to seven.
+
+For a class, allow another four minutes for the optional checks. Open **Teacher guide → Open the class tally** on the teacher's device. After both checks, each learner can open **Class slip** in the comparison and write the two labels on a piece of paper without a name. Skip incomplete slips. In **My class**, select the two labels and **Add this pair**. Set the counted slip aside. A second learner can have the same answers. **Undo** removes only the last addition.
+
+A slip records recognition of missing evidence and correct calculation of both rates separately. A matching answer can come from a guess. Ask for a worked example before interpreting it. Print or export the two totals and transitions before closing. The two problems are different, so a change cannot establish a teaching effect. Small groups may be identifiable. Keep the summary in the classroom.
