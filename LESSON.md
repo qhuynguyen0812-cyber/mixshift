@@ -117,3 +117,31 @@ Mark omitted responses separately. The first check, the immediate exercise and t
 For a class, allow another four minutes for the optional checks. Open **Teacher guide → Open the class tally** on the teacher's device. After both checks, each learner can open **Class slip** in the comparison and write the two labels on a piece of paper without a name. Skip incomplete slips. In **My class**, select the two labels and **Add this pair**. Set the counted slip aside. A second learner can have the same answers. **Undo** removes only the last addition.
 
 A slip records recognition of missing evidence and correct calculation of both rates separately. A matching answer can come from a guess. Ask for a worked example before interpreting it. Print or export the two totals and transitions before closing. The two problems are different, so a change cannot establish a teaching effect. Small groups may be identifiable. Keep the summary in the classroom.
+
+## Two classes, the same scores
+
+Open **Try example**. Before revealing the marks, ask how many of eight learners could have both skills if seven spotted the missing evidence and four got the calculations right. Ask for the smallest and largest possible counts.
+
+Choose **Compare the eight slips**. Read down each column. A circle means a correct evidence choice. A square means two correct calculations. Select **Class B**. One square moves from column eight to four. Now the last slip has neither mark. The columns are invented and arranged for comparison. For a real class, the teacher sees aggregate counts only. **Summary CSV** keeps the two separate skill totals and changes. Use **Print** to preserve the overlap as well.
+
+There are 11 marks and eight slips. After putting one mark on each slip, three marks must share a slip with another mark. Four squares put an upper limit of four on that overlap. The two examples reach both limits.
+
+| Second check | Class A | Class B |
+| --- | ---: | ---: |
+| Both skills | 3 | 4 |
+| Evidence only | 4 | 3 |
+| Rates only | 1 | 0 |
+| Neither | 0 | 1 |
+
+Both show 7/8 for the evidence choice and 4/8 for the two rates. Even the changes within each skill match. A teacher seeing only those totals could miss the learner who needs a worked example of both steps. In A, ask pairs to teach each other how they chose the denominator and the missing information. In B, try a whole-class demonstration first. Check explanations before grouping anyone. Do not try to identify a student from a small count.
+
+## Two ferries · 4 to 7 minutes
+
+Project [only the exercise](ferry.html#en-both). The teacher's button chooses a starting question using the less frequent second-check success. A tie starts at the beginning. All-correct slips lead to an extension. When a slip has neither skill, the full exercise is offered too. The link carries only the language and topic. Use **Blank sheet** if the class shares one device. Cover each later part until the corresponding decision is written.
+
+1. Ask what the two totals prove. A led overall. The rough-water winner is undetermined. Ask for each ferry's rough crossings and how many were on time.
+2. For A, 10 of 20 rough and 60 of 80 calm gives 70. Changing to 14 and 56 keeps 70. B stays at 52 of 80 and 16 of 20. Compare 50%, 65% and 70%. A rough count of 13 ties B. Ask for both logs before accepting the word “insufficient”.
+3. Return to 10 of 20. With 60 rough and 40 calm crossings, A expects 30 + 30 = 60 and B expects 39 + 32 = 71 on time. B is better in both conditions yet made fewer calm crossings. A response of 68 for B matches the historical total. Ask how the student got it. Several approaches may yield the same number.
+4. At 14 of 20, A stays at 70% in either condition. B loses 15 percentage points from calm to rough. Two thirds rough means 200 of 300, giving each 210 expected on-time trips. B leads at 199, A at 201. Ask why a fractional expected count makes sense even though the number of actual trips is an integer.
+
+**Proposed evaluation.** Give the blank version before any hints. On a new scenario a week later, count three things separately for each anonymous complete response. Did the learner supply two valid counterexamples, show both weighted terms, and justify why the lead switches? Record missing work separately. Compare explanation quality with calculation accuracy and report denominators. If correct answers lack a construction, revisit the two logs. Topic suggestions are prompts for teachers, not diagnoses. No pilot has been run.

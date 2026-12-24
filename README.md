@@ -1,6 +1,8 @@
 # Mixshift
 
-**A bus arrives on time more often in both parts of the day. How can it lose the month?**
+**Seven of eight students spot missing information. Four do the math correctly. How many do both?**
+
+[Watch the 63-second classroom walkthrough](https://qhuynguyen0812-cyber.github.io/mixshift/watch.html) · [Try the lesson](https://qhuynguyen0812-cyber.github.io/mixshift/) · [Teacher guide](LESSON.md)
 
 Open `index.html` in a modern browser. Choose **Tiếng Việt** for Vietnamese. No sign-in, downloads of dependencies, internet service, keys or telemetry are needed. All data are invented for this lesson.
 
@@ -8,7 +10,17 @@ Open `index.html` in a modern browser. Choose **Tiếng Việt** for Vietnamese.
 
 ## What should the class practice next?
 
-[Open the class tally](https://qhuynguyen0812-cyber.github.io/mixshift/teacher.html#en) and select **Try example**. Of eight simulated slips, four show correct calculations on each check. Only three show correct calculations twice. One learner got both rates right only before, one only after. Ask how they chose the weights. The evidence count changed from four to seven.
+[Compare the sample classes](https://qhuynguyen0812-cyber.github.io/mixshift/teacher.html#en-example) · [Xem hai lớp mẫu](https://qhuynguyen0812-cyber.github.io/mixshift/teacher.html#vi-example)
+
+In both simulated classes, four of eight slips show correct calculations on each check. Only three show correct calculations twice. One learner got both rates right only before, one only after. Ask how they chose the weights. The evidence count changed from four to seven.
+
+Choose **Compare the eight slips**. Each column shows one simulated slip. Select **Class B**. One square moves from the last slip to the fourth. Seven circles and four squares still appear, but now four learners got both parts right and one got neither. In class A, three got both and everyone got at least one. Even the changes within each skill match. Can you explain why three and four are the only possible answers? See the [two-minute classroom decision](LESSON.md#two-classes-the-same-scores).
+
+[Teach with two ferries](https://qhuynguyen0812-cyber.github.io/mixshift/ferry.html#en-both) · [Hai tuyến phà](https://qhuynguyen0812-cyber.github.io/mixshift/ferry.html#vi-both)
+
+Try **A** from the totals. Move A from 10 to 14 on-time rough crossings. Both months still show 70 and 68, yet the rough-water leader changes. Use the practice log to try 60 and 68. Commit to a reason before seeing the worked calculation. For the new log, try 199, 200 and 201 rough crossings out of 300. A single change crosses the tie. **Blank sheet** prints a fresh exercise in either language.
+
+![Two ferry logs with the same monthly totals](images/ferry-log.png)
 
 ![Simulated paired checks in the teacher view](images/class-example.png)
 
@@ -66,10 +78,11 @@ The endpoints bound every intermediate difference. This comparison holds observe
 
 [Teaching plan, alternative evidence and proposed evaluation](LESSON.md) · [Bản hướng dẫn tiếng Việt](LOPHOC.md)
 
-- Run `node --test check.cjs routes.test.cjs tally.test.cjs` with Node 22 or newer. The calculation module is independent of the interface. Tests cover all 101 bus mixes, impossible counts, exact comparisons, distinct timetables and an answer key for six new cases.
+- Run `node --test check.cjs routes.test.cjs tally.test.cjs ferry.test.cjs` with Node 22 or newer. The calculation module is independent of the interface. Tests cover all 101 bus mixes, impossible counts, exact comparisons, distinct timetables and an answer key for six new cases.
 - The tests check 82,944 input sets against an independent enumeration of peak and off-peak counts for one to six trips in each period. They also test the tie formula and every feasible student table against the enumeration. They cover all seven nonempty sets of outcomes and a maximum of 22,801 tables per problem. An independent search checks 558,144 alternative schedules, including both nearest solutions in 3,957 cases. The archive example tests the predicted winner at every whole percentage.
-- For offline use, keep all four HTML files, the four stylesheets and the eight JavaScript files together. Open index.html. The program keeps answers only in memory. Reloading clears them.
+- For offline use, keep the HTML, CSS and JavaScript files together in the same folder. Open index.html. The program keeps answers only in memory. Reloading clears them.
 - `scene.js` draws the street in SVG. `model.js` uses integer counts and BigInt cross-products for comparisons. `lab.js` handles the bilingual lesson, first attempts, decimal commas and the printable summary.
+- The ferry tests check all 21 possible first logs, 2,121 weighted comparisons and all 301 schedules in the last question. The tally tests compare the two-by-two distribution with a direct count in every ordered three-slip class. The printable worksheet has no names, answers or teacher totals.
 - The teacher key is intentionally available. Use this as formative practice, outside high-stakes testing.
 
 ## Credits

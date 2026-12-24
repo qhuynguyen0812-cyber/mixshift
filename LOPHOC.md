@@ -80,3 +80,31 @@ Mở [bảng tổng hợp](https://qhuynguyen0812-cyber.github.io/mixshift/teach
 Nếu dùng trên lớp, dành thêm bốn phút cho hai bài tự chọn. Giáo viên mở **Giáo viên → Mở bảng tổng hợp lớp** trên thiết bị riêng. Trong màn hình so sánh sau hai bài, mỗi bạn có thể mở **Phiếu lớp** và chép hai nhãn lên một mảnh giấy, không ghi tên. Bỏ qua phiếu thiếu. Trong **Lớp của tôi**, chọn hai nhãn của một phiếu, bấm **Thêm cặp bài** rồi để riêng phiếu đó. Hai bạn có thể có nhãn trùng nhau. **Hoàn tác** chỉ bỏ lần thêm cuối cùng.
 
 Phiếu tách khả năng nhận ra thiếu dữ kiện khỏi việc tính đúng cả hai tỷ lệ. Hãy hỏi cách làm vì học sinh có thể đoán đúng. In hoặc xuất bảng tổng trước khi đóng thẻ. Hai đề khác nhau nên thay đổi chưa chứng minh tác dụng của bài học. Nhóm quá ít người vẫn có thể bị nhận diện. Chỉ dùng bảng trong lớp.
+
+## Hai lớp cùng điểm
+
+Bấm **Thử lớp mẫu**. Trước khi xem từng phiếu, hãy hỏi lớp xem trong 8 phiếu, có 7 phiếu chọn đúng về dữ kiện và 4 phiếu tính đúng hai tỷ lệ thì ít nhất và nhiều nhất bao nhiêu phiếu đúng cả hai phần.
+
+Bấm **So sánh tám phiếu**. Mỗi cột là một phiếu mô phỏng. Dấu tròn là chọn đúng về dữ kiện. Dấu vuông là tính đúng hai tỷ lệ. Bấm **Lớp B**. Dấu vuông ở phiếu thứ tám chuyển sang phiếu thứ tư, nên phiếu cuối không còn dấu nào. Cả hai lớp vẫn có cùng số lượt đúng và cùng số lượt thay đổi theo từng kỹ năng. Lớp thật chỉ hiển thị số liệu tổng hợp. Tệp CSV lưu riêng từng kỹ năng. Dùng **In** để lưu cả số phiếu đúng đồng thời hai phần.
+
+Có 11 dấu trên 8 phiếu. Nếu mỗi phiếu đã có một dấu thì còn 3 dấu phải ghép vào các phiếu đó. Vì chỉ có 4 dấu vuông, tối đa 4 phiếu có đủ hai dấu. Hai lớp mẫu cho thấy cả hai trường hợp đều có thể xảy ra.
+
+| Lần sau | Lớp A | Lớp B |
+| --- | ---: | ---: |
+| Đúng cả hai phần | 3 | 4 |
+| Chỉ đúng dữ kiện | 4 | 3 |
+| Chỉ đúng hai tỷ lệ | 1 | 0 |
+| Chưa đúng phần nào | 0 | 1 |
+
+Với lớp A, thử để hai bạn đổi vai giải thích cách chọn mẫu số và cách xác định thông tin còn thiếu. Với lớp B, có thể làm mẫu cả hai bước trước lớp. Đây là dữ liệu giả lập. Hãy nghe lời giải trước khi kết luận. Đừng suy đoán danh tính từ nhóm nhỏ.
+
+## Hai tuyến phà · 4 đến 7 phút
+
+Chỉ chiếu [trang luyện tập](ferry.html#vi-both). Nút gợi ý ưu tiên kỹ năng có ít lượt đúng hơn ở lần sau. Khi hai kỹ năng bằng nhau, lớp bắt đầu từ đầu. Khi mọi phiếu đều đúng cả hai phần, lớp thử câu mở rộng. Nếu có phiếu chưa đúng phần nào, giáo viên cũng có thể mở cả bài. Liên kết chỉ chứa ngôn ngữ và chủ đề. Bấm **In đề** nếu cả lớp dùng chung một máy. Che các phần sau cho tới khi học sinh ghi xong dự đoán.
+
+1. A có tỷ lệ đúng giờ chung cao hơn. Muốn biết lúc sóng lớn, cần số chuyến sóng lớn và số chuyến đúng giờ trong nhóm đó của từng phà.
+2. A có thể đúng giờ 10/20 chuyến sóng lớn và 60/80 chuyến sóng êm. Đổi tử số thành 14 và 56 vẫn giữ tổng 70. B giữ nguyên 52/80 và 16/20. So sánh 50%, 65% và 70%. Khi tử số của A là 13 thì hai phà hòa ở nhóm sóng lớn. Mời học sinh lập cả hai nhật ký để chứng minh.
+3. Trở lại 10/20. Với 60 chuyến sóng lớn và 40 chuyến sóng êm, A dự kiến đúng giờ 30 + 30 = 60 chuyến, B là 39 + 32 = 71 chuyến. B có tỷ lệ cao hơn ở từng nhóm nhưng ít chuyến sóng êm hơn. Nếu học sinh trả lời 68 cho B, hãy hỏi cách làm vì nhiều phép tính có thể cùng cho một số.
+4. Ở nhật ký 14/20, A giữ 70% trong cả hai nhóm. B giảm 15 điểm phần trăm từ sóng êm sang sóng lớn. Khi 200/300 chuyến có sóng lớn, hai phà cùng dự kiến đúng giờ 210 chuyến. B dẫn đầu ở 199, A dẫn đầu ở 201. Hỏi vì sao số chuyến kỳ vọng có thể là số thập phân.
+
+**Cách đánh giá đề xuất.** Phát đề trắng trước khi gợi ý. Một tuần sau dùng dữ liệu khác. Ghi riêng số phiếu giải thích được hai phản ví dụ, tính đủ hai phần có trọng số và lý giải vì sao bên dẫn đầu thay đổi. Tách phiếu thiếu và ghi rõ mẫu số. Nếu nhiều em tính đúng nhưng chưa lập được nhật ký, hãy quay lại bước 2. Đây là kế hoạch, chưa có thử nghiệm trên lớp.

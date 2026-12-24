@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mixshift · Two classes, the same scores</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="watch.css">
+</head>
+<body>
+<header>
+ <nav>
+  <a class="brand" id="home" href="index.html#en"><svg aria-hidden="true" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#153934"/><path d="M8 13H18C26 13 20 31 31 31H36" fill="none" stroke="#ffac68" stroke-width="5"/><path d="M8 31H18C26 31 20 13 31 13H36" fill="none" stroke="#9bf6bb" stroke-width="5"/></svg>Mixshift</a>
+  <button id="language" hidden lang="vi">Tiếng Việt</button>
+ </nav>
+</header>
+<main>
+ <div id="label">Classroom demo · 1 min 03 s · Silent</div>
+ <h1 id="title">Two classes, the same scores</h1>
+ <section id="screen" aria-labelledby="title">
+  <figure>
+   <video id="demo" controls playsinline preload="metadata" width="1600" height="900" poster="images/demo-cover.png" src="Mixshift-demo.mp4" aria-labelledby="title">Mixshift</video>
+   <figcaption id="caption">Seven of eight learners spot missing information. Four calculate both rates correctly. How many do both?</figcaption>
+  </figure>
+  <aside aria-labelledby="chapters">
+   <h2 id="chapters">Jump to a question</h2>
+   <div id="parts"></div>
+   <div id="actions">
+    <a id="teacher" href="teacher.html#en-example">Compare the classes →</a>
+    <a id="ferry" href="ferry.html#en-both">Try the ferries →</a>
+   </div>
+  </aside>
+ </section>
+ <p id="fallback" hidden role="status"></p>
+ <details id="reading">
+  <summary id="transcript">Read the full walkthrough</summary>
+  <ol id="lines"></ol>
+ </details>
+ <noscript>Read the example and answer key in LESSON.md. Open teacher.html to compare the two classes.</noscript>
+ <footer><span id="credits">Simulated slips and crossings. Created with OpenAI Codex. No classroom trial yet.</span><a id="file" href="Mixshift-demo.mp4" download>Download MP4 · 1.4 MB</a></footer>
+</main>
+<script src="watch.js"></script>
+</body></html>

@@ -6,7 +6,7 @@
 <title>Mixshift · Class tally</title>
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="teacher.css">
+<link rel="stylesheet" href="teacher.css?v=ferry2">
 </head>
 <body>
 <header>
@@ -25,7 +25,7 @@
   <section class="board" aria-labelledby="boardTitle">
    <div class="head"><div><div class="mark" id="source"></div><h2 id="boardTitle"></h2></div><div id="total"></div></div>
    <div id="tracks"></div>
-   <div class="follow"><div class="eyebrow" id="followTitle"></div><p id="question"></p></div>
+   <div class="follow"><div class="eyebrow" id="followTitle"></div><p id="question"></p><a id="teach" target="_blank" rel="noopener noreferrer" hidden></a><a id="extra" target="_blank" rel="noopener noreferrer" hidden></a></div>
   </section>
   <section class="intake" aria-labelledby="entryTitle">
     <h2 id="entryTitle"></h2><p id="directions"></p>
@@ -37,6 +37,23 @@
     <div id="example"></div>
   </section>
  </div>
+ <section id="together" aria-labelledby="jointTitle" hidden>
+   <div class="jointHead">
+    <div><div class="eyebrow" id="jointTag"></div><h2 id="jointTitle"></h2></div>
+    <div id="classes" role="group" class="switch" hidden>
+     <button type="button" id="original" aria-pressed="true"></button>
+     <button type="button" id="alternate" aria-pressed="false"></button>
+    </div>
+   </div>
+   <div class="cross">
+    <div>
+     <div id="slips" aria-hidden="true" hidden></div>
+     <div id="ribbon" aria-hidden="true"></div>
+     <ul id="distribution"></ul>
+    </div>
+    <div class="reading"><p id="insight" aria-live="polite" aria-atomic="true"></p><p id="reason"></p><p id="bounds" hidden></p></div>
+   </div>
+ </section>
  <footer>
    <div><p id="limit"></p><p id="privacy"></p></div>
    <div class="actions"><button id="export"></button><button id="print"></button><button id="clear"></button></div>
@@ -47,5 +64,5 @@
  <form method="dialog"><button id="cancel" value="cancel" autofocus></button><button id="confirm" value="clear"></button></form>
 </dialog>
 <noscript>Enable JavaScript to use this offline tally.</noscript>
-<script src="model.js"></script><script src="tally.js"></script><script src="teacher.js"></script>
+<script src="model.js"></script><script src="tally.js?v=ferry2"></script><script src="teacher.js?v=ferry2"></script>
 </body></html>

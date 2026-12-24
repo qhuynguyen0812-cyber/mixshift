@@ -1,12 +1,13 @@
 'use strict'
 const el=id=>document.getElementById(id)
-let vi=location.hash==='#vi'||(location.hash!=='#en'&&navigator.language.startsWith('vi'))
-let sample=false, sheet=MixTally.blank(),undo=null,picks=[null,null],notice='',confirming=false
+const landing=/^#(vi|en)(-example)?$/.exec(location.hash)
+let vi=landing?landing[1]==='vi':navigator.language.startsWith('vi')
+let sample=!!landing?.[2],other=false, sheet=MixTally.blank(),undo=null,picks=[null,null],notice='',confirming=false
 const t=(en,vn)=>vi?vn:en
 const set=(id,en,vn)=>el(id).textContent=t(en,vn)
 const labels=()=>vi?['Chưa đúng','Dữ kiện','Hai tỷ lệ','Cả hai']:['Neither','Evidence','Rates','Both']
 const passNames=()=>vi?['Trước bài','Sau bài']:['Before','After']
-const current=()=>sample?MixTally.sample():sheet
+const current=()=>sample?(other?MixTally.alternate():MixTally.sample()):sheet
 function metric(k,counts,total){
  const section=document.createElement('section')
  section.className='track '+k
@@ -62,8 +63,99 @@ function choices(){
   group.append(buttons);items.append(group)
  })
 }
+function showProfile(counts){
+ const {size,groups,focus}=MixTally.profile(counts)
+ const block=el('together'),a=el('teach')
+ const extra=el('extra')
+ extra.hidden=true
+ extra.removeAttribute('href')
+ extra.textContent=''
+ block.hidden=a.hidden=!size
+ if(!size){
+  a.removeAttribute('href')
+  el('ribbon').replaceChildren()
+  el('distribution').replaceChildren()
+  el('insight').textContent=el('reason').textContent=''
+  return
+ }
+ // The projected exercise gets just a language and a teaching topic.
+ const topics={evidence:['Prove it with two logs','Chứng minh bằng hai lịch tàu'],
+   rates:['Reweight 100 crossings','Chia lại 100 chuyến phà'],
+   both:['Compare two ferries','So sánh hai tuyến phà'],
+   explain:['Find the turning point','Tìm mốc đổi kết quả']}
+ a.href='ferry.html#'+(vi?'vi':'en')+'-'+focus
+ a.textContent=t(...topics[focus])+' ↗'
+ a.setAttribute('aria-label',a.textContent.slice(0,-2)+t(' · open a separate class exercise in a new tab',' · mở bài tập riêng trong thẻ mới'))
+ set('jointTag',sample?'After · simulated slips':'After · your class',sample?'Sau bài · Phiếu mô phỏng':'Sau bài · Lớp của tôi')
+ set('jointTitle','How many got both parts right?','Có bao nhiêu bạn đúng cả hai phần?')
+ el('classes').hidden=!sample
+ el('classes').setAttribute('aria-label',t('Compare simulated classes','So sánh hai lớp mẫu'))
+ el('original').setAttribute('aria-pressed',String(!other))
+ el('alternate').setAttribute('aria-pressed',String(other))
+ set('original','Class A','Lớp A')
+ set('alternate','Class B','Lớp B')
+ el('slips').hidden=el('bounds').hidden=!sample
+ el('slips').replaceChildren()
+ if(sample){
+  const marks=MixTally.illustration(other)
+  for(const [label,flag] of [[t('Evidence','Dữ kiện'),1],[t('Rates','Tỷ lệ'),2]]){
+   const row=document.createElement('div'),title=document.createElement('strong')
+   title.textContent=label
+   row.append(title)
+   for(const k of marks){
+    const mark=document.createElement('i')
+    mark.className=(k&flag?'on':'off')+(k===3?' joint':'')
+    row.append(mark)
+   }
+   el('slips').append(row)
+  }
+  set('bounds','Seven circles plus four squares give 11 marks on eight slips. At least three slips must have both. At most four can, because there are only four squares.',
+      'Có 7 dấu tròn và 4 dấu vuông, tổng cộng 11 dấu trên 8 phiếu. Ít nhất 3 phiếu phải có cả hai dấu. Nhiều nhất là 4 vì chỉ có 4 dấu vuông.')
+ }
+ const names=vi?['Chưa đúng phần nào','Chỉ dữ kiện','Chỉ hai tỷ lệ','Cả hai phần']:
+    ['Neither part','Evidence only','Rates only','Both parts']
+ const band=el('ribbon'),list=el('distribution')
+ band.replaceChildren();list.replaceChildren()
+ for(const k of [3,1,2,0]){
+  const shape=document.createElement('i')
+  shape.className='part part'+k
+  if(groups[k]){
+   const piece=shape.cloneNode()
+   piece.style.flex=String(groups[k])
+   band.append(piece)
+  }
+  const row=document.createElement('li'),num=document.createElement('strong')
+  num.textContent=groups[k]
+  shape.setAttribute('aria-hidden','true')
+  row.append(shape,names[k],num)
+  list.append(row)
+ }
+ const [none,evidence,rates,both]=groups
+ if(none && focus!=='both'){
+  extra.hidden=false
+  extra.href='ferry.html#'+(vi?'vi':'en')+'-both'
+  extra.textContent=t('Practise both parts ↗','Luyện cả hai phần ↗')
+ }
+ if(sample){
+  set('insight',other?'Class B · 4 of 8 now get both parts right. One gets neither.':'Class A · 3 of 8 get both parts right. Everyone gets at least one.',
+    other?'Lớp B · 4/8 bạn đúng cả hai phần. Một bạn chưa đúng phần nào.':'Lớp A · 3/8 bạn đúng cả hai phần. Mỗi bạn đúng ít nhất một phần.')
+  if(other)set('reason','A square moved from the last slip to the fourth. The last slip is now blank. Model both steps for the class.',
+     'Dấu vuông từ phiếu cuối chuyển sang phiếu thứ tư. Phiếu cuối giờ không có dấu nào. Thử làm mẫu cả hai bước cho lớp.')
+  else set('reason','Each column is one slip. Ask pairs to explain the weights. Switch to class B and watch the fourth and last slips.',
+     'Mỗi cột là một phiếu. Mời từng cặp giải thích cách chọn trọng số. Chuyển sang lớp B và quan sát phiếu thứ tư cùng phiếu cuối.')
+ }else{
+  set('insight',both+' / '+size+' got both parts right. '+(evidence+rates)+' got exactly one.',
+    both+' / '+size+' phiếu đúng cả hai phần. '+(evidence+rates)+' phiếu chỉ đúng một phần.')
+  if(none)set('reason','Try a worked example with the class. Start by naming the missing counts, then compare two equal schedules.','Thử làm mẫu cùng lớp. Nêu số liệu còn thiếu rồi mới so sánh hai lịch giống nhau.')
+  else if(evidence&&rates)set('reason','Ask partners to swap roles. One explains the missing evidence, the other shows the arithmetic. Then switch.','Cho từng cặp đổi vai. Một bạn nêu dữ kiện còn thiếu, bạn kia giải thích phép tính. Sau đó đổi lại.')
+  else if(evidence)set('reason','Ask for the two contributions to the total. Which denominator goes with each one?','Yêu cầu tách kết quả thành hai phần. Mỗi phần dùng mẫu số nào?')
+  else if(rates)set('reason','Ask for two possible trip logs that give opposite winners without changing the totals.','Yêu cầu lập hai lịch tàu có cùng số tổng nhưng bên dẫn đầu khác nhau.')
+  else set('reason','Ask for a counterexample. A correct choice alone can still be a guess.','Yêu cầu đưa ra một phản ví dụ. Một câu trả lời đúng vẫn có thể do đoán.')
+ }
+}
 function drawCounts(){
- const d=MixTally.summary(current())
+ const counts=current(),d=MixTally.summary(counts)
+ showProfile(counts)
  el('total').textContent=d.total
  set('boardTitle',d.total===1?'complete pair':'complete pairs','cặp bài đã đủ')
  el('tracks').replaceChildren(metric('evidence',d.evidence,d.total),metric('rates',d.rates,d.total))
@@ -75,6 +167,8 @@ function drawCounts(){
   explain:['Could the winner change with the same totals? Ask for a second timetable as evidence.','Giữ nguyên số tổng có đổi được bên thắng không? Hãy yêu cầu một lịch khác để chứng minh.']
  }
  set('question',...prompts[d.prompt])
+ if(sample)set('question',other?'How can two logs tell opposite stories? Show the missing counts, then give both ferries the same schedule.':'If 60 of 100 crossings are rough, how much does each group count? Write both products before adding them.',
+    other?'Vì sao hai nhật ký có thể cho kết quả trái ngược? Tìm số liệu còn thiếu rồi cho hai phà chạy cùng lịch.':'Nếu 60 trong 100 chuyến có sóng lớn, mỗi nhóm có trọng số bao nhiêu? Viết hai phép nhân rồi mới cộng.')
  el('add').disabled=picks.includes(null)||d.total>=999||sample
  el('undo').disabled=!undo||sample
  el('clear').disabled=sample||!d.total
@@ -110,10 +204,14 @@ function draw(){
  if(sample){
   set('entryTitle','Walk through the example','Đọc kết quả lớp mẫu')
   set('directions','These eight slips are invented. They stay separate from your class.','Tám phiếu này là ví dụ giả lập, được tách riêng khỏi lớp của bạn.')
-  el('example').innerHTML='<div class="sampleNote"><h3>'+t('Follow the orange line','Nhìn vào đường màu cam')+'</h3><p>'+
-   t('Four of eight got both rates right on each check. Were they the same four?','Cả hai lần đều có 4 trong 8 bạn tính đúng hai tỷ lệ. Có phải vẫn là 4 bạn ấy?')+
-   '</p><p>'+t('Three got both rates right twice. One got them right only after, another only before. Try asking how they chose the weights.','Có 3 bạn tính đúng cả hai lần. Một bạn chỉ đúng lần sau, một bạn khác chỉ đúng lần đầu. Hãy hỏi các bạn đã chọn trọng số thế nào.')+
-   '</p></div><button class="primary" id="resume">'+t('Back to my class','Về lớp của tôi')+' →</button>'
+  el('example').innerHTML='<div class="sampleNote"><h3>'+t('Did the same four succeed?','Vẫn là bốn bạn ấy?')+'</h3><p>'+
+   t('Both orange bars show 4 out of 8. Only three slips had the right calculations twice.','Hai thanh màu cam cùng ghi 4/8. Chỉ có ba phiếu tính đúng cả hai lần.')+
+   '</p><p>'+t('On the second check, seven spotted the missing evidence and four calculated correctly. How many got both right? Can two classes have different answers?','Lần sau có 7 bạn nhận ra dữ kiện còn thiếu và 4 bạn tính đúng. Có bao nhiêu bạn đúng cả hai phần? Hai lớp có thể cho hai kết quả khác nhau không?')+
+   '</p></div><button id="jump">'+t('Compare the eight slips','So sánh tám phiếu')+' ↓</button><button class="primary" id="resume">'+t('Back to my class','Về lớp của tôi')+' →</button>'
+  el('jump').onclick=()=>{
+   el(other?'alternate':'original').focus({preventScroll:true})
+   el('together').scrollIntoView({block:'start'})
+  }
   el('resume').onclick=()=>switchSource(false,true)
  }else{
   set('entryTitle','Add an anonymous slip','Thêm phiếu ẩn danh')
@@ -129,7 +227,12 @@ function draw(){
  choices();drawCounts()
 }
 function switchSource(value,focus=false){
+ if(value!==sample)other=false
  sample=value
+ // Keep a copied link consistent with the visible mode. No tally or slip
+ // data belongs in the URL, and a mode switch must not clear the table.
+ const hash='#'+(vi?'vi':'en')+(sample?'-example':'')
+ if(location.hash!==hash)location.replace(hash)
  draw()
  if(focus)el('manual').focus()
 }
@@ -155,16 +258,24 @@ function showInfo(clear=false){
  el('confirm').hidden=!clear
  el('info').showModal()
 }
+for(const id of ['original','alternate'])el(id).onclick=()=>{
+ if(!sample)return
+ other=id==='alternate'
+ drawCounts()
+}
 el('manual').onclick=()=>switchSource(false)
 el('sample').onclick=()=>switchSource(true)
 el('language').onclick=()=>{
  vi=!vi
- location.hash=vi?'vi':'en'
+ location.hash=(vi?'vi':'en')+(sample?'-example':'')
  draw()
 }
 window.addEventListener('hashchange',()=>{
- if(['#vi','#en'].includes(location.hash)&&vi!==(location.hash==='#vi')){
-  vi=location.hash==='#vi'
+ const hash=/^#(vi|en)(-example)?$/.exec(location.hash)
+ if(hash&&(vi!==(hash[1]==='vi')||sample!==!!hash[2])){
+  vi=hash[1]==='vi'
+  if(sample!==!!hash[2])other=false
+  sample=!!hash[2]
   draw()
  }
 })
