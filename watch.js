@@ -41,6 +41,7 @@ const chapters=[
  [58,'What goes on paper?','Làm gì trên giấy?']
 ]
 let vi=location.hash==='#vi',previous=-1,unavailable=false
+let chapterTarget=null,releaseTarget=0
 const t=(en,vn)=>vi?vn:en
 const set=(id,en,vn)=>$(id).textContent=t(en,vn)
 function clock(n){
@@ -50,7 +51,9 @@ function clock(n){
  return el
 }
 function sync(){
- const now=video.currentTime||0
+ // A player may briefly report the previous frame during a chapter seek.
+ // Hold the selected caption until the new frame arrives or seeking stalls.
+ const now=chapterTarget??(video.currentTime||0)
  const scene=scenes.findLastIndex(s=>s[0]<=now)
  if(scene===previous)return
  previous=scene
@@ -60,6 +63,14 @@ function sync(){
   if(i===current)b.setAttribute('aria-current','step')
   else b.removeAttribute('aria-current')
  })
+}
+function jump(n){
+ clearTimeout(releaseTarget)
+ chapterTarget=n
+ sync()
+ releaseTarget=setTimeout(()=>{chapterTarget=null;sync()},650)
+ video.currentTime=n
+ video.play().catch(()=>{if(video.error)fallback()})
 }
 function fallback(){
  unavailable=true
@@ -95,9 +106,7 @@ function render(){
   b.append(clock(n),t(en,vn))
   b.onclick=()=>{
    if(unavailable)return
-   video.currentTime=n
-   sync()
-   video.play().catch(()=>{if(video.error)fallback()})
+   jump(n)
   }
   return b
  }))
@@ -114,7 +123,12 @@ window.addEventListener('hashchange',()=>{
  if(vi!==(location.hash==='#vi')){vi=!vi;render()}
 })
 video.addEventListener('error',fallback)
-for(const event of ['timeupdate','seeking','seeked','ended'])video.addEventListener(event,sync)
+for(const event of ['timeupdate','seeking','seeked','pause','playing','ended'])video.addEventListener(event,sync)
+for(const event of ['pointerdown','keydown'])video.addEventListener(event,()=>{
+ clearTimeout(releaseTarget)
+ chapterTarget=null
+ sync()
+})
 let wasOpen=false
 window.addEventListener('beforeprint',()=>{wasOpen=$('reading').open;$('reading').open=true})
 window.addEventListener('afterprint',()=>{$('reading').open=wasOpen})
