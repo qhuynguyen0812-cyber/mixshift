@@ -64,7 +64,9 @@ function choices(){
  })
 }
 function showProfile(counts){
+ const plan=MixTally.lesson(counts)
  const {size,groups,focus}=MixTally.profile(counts)
+ el('saveNote').disabled=!plan
  const block=el('together'),a=el('teach')
  const extra=el('extra')
  extra.hidden=true
@@ -73,18 +75,24 @@ function showProfile(counts){
  block.hidden=a.hidden=!size
  if(!size){
   a.removeAttribute('href')
+  a.textContent=''
+  a.removeAttribute('aria-label')
   el('ribbon').replaceChildren()
-  el('distribution').replaceChildren()
-  el('insight').textContent=el('reason').textContent=''
+  for(const id of ['distribution','slips','bounds','insight','reason'])el(id).replaceChildren()
   return
  }
  // The projected exercise gets just a language and a teaching topic.
  const topics={evidence:['Prove it with two logs','Chứng minh bằng hai lịch tàu'],
    rates:['Reweight 100 crossings','Chia lại 100 chuyến phà'],
-   both:['Compare two ferries','So sánh hai tuyến phà'],
+   both:['Practise both parts','Luyện cả hai phần'],
    explain:['Find the turning point','Tìm mốc đổi kết quả']}
- a.href='ferry.html#'+(vi?'vi':'en')+'-'+focus
- a.textContent=t(...topics[focus])+' ↗'
+ const first=plan.start
+ a.href='ferry.html#'+(vi?'vi':'en')+'-'+first
+ a.textContent=t(...topics[first])+' ↗'
+ set('noteLabel','Keep the plan for next time','Lưu kế hoạch cho tiết sau')
+ set('noteHint','Save the four counts and a question to try next. Keep this note private.',
+     'Gồm số phiếu từng nhóm và câu hỏi cho tiết sau. Giữ riêng ghi chú này.')
+ set('noteAction','Save lesson note (.txt)','Tải ghi chú (.txt)')
  a.setAttribute('aria-label',a.textContent.slice(0,-2)+t(' · open a separate class exercise in a new tab',' · mở bài tập riêng trong thẻ mới'))
  set('jointTag',sample?'After · simulated slips':'After · your class',sample?'Sau bài · Phiếu mô phỏng':'Sau bài · Lớp của tôi')
  set('jointTitle','How many got both parts right?','Có bao nhiêu bạn đúng cả hai phần?')
@@ -131,10 +139,10 @@ function showProfile(counts){
   list.append(row)
  }
  const [none,evidence,rates,both]=groups
- if(none && focus!=='both'){
+ if(first!==focus){
   extra.hidden=false
-  extra.href='ferry.html#'+(vi?'vi':'en')+'-both'
-  extra.textContent=t('Practise both parts ↗','Luyện cả hai phần ↗')
+  extra.href='ferry.html#'+(vi?'vi':'en')+'-'+focus
+  extra.textContent=t(...topics[focus])+' ↗'
  }
  if(sample){
   set('insight',other?'Class B · 4 of 8 now get both parts right. One gets neither.':'Class A · 3 of 8 get both parts right. Everyone gets at least one.',
@@ -166,7 +174,7 @@ function drawCounts(){
   both:['Can you name the missing counts and then build a 60/40 comparison? Ask for the reason before doing the math.','Còn thiếu những số nào? Hãy giải thích trước rồi mới so sánh theo cơ cấu 60/40.'],
   explain:['Could the winner change with the same totals? Ask for a second timetable as evidence.','Giữ nguyên số tổng có đổi được bên thắng không? Hãy yêu cầu một lịch khác để chứng minh.']
  }
- set('question',...prompts[d.prompt])
+ set('question',...prompts[MixTally.lesson(counts)?.start||'empty'])
  if(sample)set('question',other?'How can two logs tell opposite stories? Show the missing counts, then give both ferries the same schedule.':'If 60 of 100 crossings are rough, how much does each group count? Write both products before adding them.',
     other?'Vì sao hai nhật ký có thể cho kết quả trái ngược? Tìm số liệu còn thiếu rồi cho hai phà chạy cùng lịch.':'Nếu 60 trong 100 chuyến có sóng lớn, mỗi nhóm có trọng số bao nhiêu? Viết hai phép nhân rồi mới cộng.')
  el('add').disabled=picks.includes(null)||d.total>=999||sample
@@ -220,7 +228,7 @@ function draw(){
  set('add','Add this pair','Thêm cặp bài')
  set('undo','Undo','Hoàn tác')
  set('print','Print','In')
- set('export','Summary CSV','Tải CSV')
+ set('export','Skill totals CSV','CSV từng kỹ năng')
  set('clear','Clear','Xóa')
  set('limit','The two problems differ. A change here cannot establish an effect of the lesson.','Hai đề khác nhau. Chưa thể kết luận thay đổi là do bài học.')
  set('privacy','No names or uploads. Refreshing clears this tab. Save totals before leaving.','Không ghi tên hay gửi dữ liệu đi. Tải lại sẽ xóa số liệu trong thẻ. Hãy lưu tổng trước khi rời trang.')
@@ -249,7 +257,7 @@ function showInfo(clear=false){
    t('Offer the optional check before showing the bus timetable. After three practice problems, offer the second check.','Mời lớp làm bài tự chọn trước khi mở lịch xe. Sau ba bài vận dụng, mời lớp làm bài thứ hai.'),
    t('In Compare your thinking, open the class slip. Ask for the two labels on paper without names. Skip incomplete pairs. Each learner can decline.','Trong phần So sánh cách suy luận, mở phiếu lớp. Chỉ mời ghi hai nhãn lên giấy, không ghi tên. Bỏ qua phiếu thiếu. Mỗi bạn có thể từ chối.'),
    t('Select both labels here. “Both” means the learner spotted the missing evidence and calculated both rates correctly. Move each paper aside once counted. Two learners may have identical labels.','Chọn cả hai nhãn ở đây. “Cả hai” nghĩa là vừa nhận ra thiếu dữ kiện vừa tính đúng hai tỷ lệ. Để phiếu đã đếm sang bên. Nhiều bạn có thể có cùng hai nhãn.'),
-   t('The next question targets the lower count on the second check. Ask for the student’s explanation before interpreting a match. Only group totals are exported.','Câu hỏi tiếp theo ưu tiên kỹ năng có ít lượt đúng hơn ở lần sau. Hỏi cách làm trước khi kết luận. Tệp xuất chỉ chứa số tổng của lớp.')
+   t('Start with both skills if any slip missed both. Otherwise review the weaker skill or discuss a tie. Ask for the student’s explanation before interpreting a match. Only group totals are exported.','Nếu có phiếu chưa đúng phần nào ở lần sau, hãy thử cả hai bước. Nếu không, ôn kỹ năng còn yếu hoặc bàn về trường hợp hòa. Hỏi cách làm trước khi kết luận. Tệp xuất chỉ chứa số tổng của lớp.')
   ]
   el('detail').replaceChildren(...steps.map((s,i)=>{const p=document.createElement('p');p.textContent=(i+1)+'. '+s;return p}))
   set('cancel','Close','Đóng')
@@ -303,11 +311,22 @@ el('info').onclose=()=>{
  confirming=false
 }
 el('print').onclick=()=>window.print()
-el('export').onclick=()=>{
- const url=URL.createObjectURL(new Blob([MixTally.csv(current(),sample)],{type:'text/csv;charset=utf-8'}))
+function download(name,body,type){
+ const url=URL.createObjectURL(new Blob([body],{type:type+';charset=utf-8'}))
  const a=document.createElement('a')
- a.download='mixshift-'+(sample?'simulated':'class')+'-summary.csv'
+ a.download=name
  a.href=url;document.body.append(a);a.click();a.remove()
  setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+el('export').onclick=()=>{
+ if(!MixTally.summary(current()).total)return
+ download('mixshift-'+(sample?'simulated':'class')+'-summary.csv',MixTally.csv(current(),sample),'text/csv')
+}
+el('saveNote').onclick=()=>{
+ const counts=current()
+ if(!MixTally.lesson(counts))return
+ const lang=vi?'vi':'en'
+ const tag=sample?(other?'sample-b':'sample-a'):'class'
+ download('mixshift-'+tag+'-'+lang+'.txt',MixTally.note(counts,sample,lang),'text/plain')
 }
 draw()

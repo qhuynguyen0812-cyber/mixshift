@@ -16,6 +16,8 @@ In both simulated classes, four of eight slips show correct calculations on each
 
 Choose **Compare the eight slips**. Each column shows one simulated slip. Select **Class B**. One square moves from the last slip to the fourth. Seven circles and four squares still appear, but now four learners got both parts right and one got neither. In class A, three got both and everyone got at least one. Even the changes within each skill match. Can you explain why three and four are the only possible answers? See the [two-minute classroom decision](LESSON.md#two-classes-the-same-scores).
 
+Try **Save lesson note (.txt)** in each class. Both skill spreadsheets are identical. Can you tell from the two notes which class has a slip without either mark? Each note keeps four totals and a follow-up question. Class A opens the weighted comparison first. Class B opens the missing evidence question first. Small classes can be identifiable, so keep the notes private.
+
 [Teach with two ferries](https://qhuynguyen0812-cyber.github.io/mixshift/ferry.html#en-both) · [Hai tuyến phà](https://qhuynguyen0812-cyber.github.io/mixshift/ferry.html#vi-both)
 
 Try **A** from the totals. Move A from 10 to 14 on-time rough crossings. Both months still show 70 and 68, yet the rough-water leader changes. Use the practice log to try 60 and 68. Commit to a reason before seeing the worked calculation. For the new log, try 199, 200 and 201 rough crossings out of 300. A single change crosses the tie. **Blank sheet** prints a fresh exercise in either language.

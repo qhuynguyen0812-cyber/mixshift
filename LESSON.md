@@ -122,7 +122,11 @@ A slip records recognition of missing evidence and correct calculation of both r
 
 Open **Try example**. Before revealing the marks, ask how many of eight learners could have both skills if seven spotted the missing evidence and four got the calculations right. Ask for the smallest and largest possible counts.
 
-Choose **Compare the eight slips**. Read down each column. A circle means a correct evidence choice. A square means two correct calculations. Select **Class B**. One square moves from column eight to four. Now the last slip has neither mark. The columns are invented and arranged for comparison. For a real class, the teacher sees aggregate counts only. **Summary CSV** keeps the two separate skill totals and changes. Use **Print** to preserve the overlap as well.
+Choose **Compare the eight slips**. Read down each column. A circle means a correct evidence choice. A square means two correct calculations. Select **Class B**. One square moves from column eight to four. Now the last slip has neither mark. The columns are invented and arranged for comparison. For a real class, the teacher sees aggregate counts only. **Skill totals CSV** keeps each skill and its changes separate. It gives the same result in both examples. **Print** includes the overlap.
+
+Choose **Save lesson note (.txt)** in each class. A teacher returning tomorrow can see all four group counts, the suggested approach and a question to try without hints. In A, ask partners to trade explanations, then start with the 60/40 calculation. In B, model both steps with the whole class. Open each suggested activity from the teacher view or use the matching section of the printed sheet. The projector link carries only the topic and language.
+
+For a quick check, give a second teacher the two anonymous example notes without the display. Ask them to choose which class to model both steps for and explain why. Check whether they name the slip with neither mark. Repeat with only the two skill exports. They should say there is too little information. Separate any mistaken conclusions from time to decide. This test has not been run with teachers. Avoid sharing real class files. Small groups may be identifiable.
 
 There are 11 marks and eight slips. After putting one mark on each slip, three marks must share a slip with another mark. Four squares put an upper limit of four on that overlap. The two examples reach both limits.
 

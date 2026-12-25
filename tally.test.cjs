@@ -76,3 +76,62 @@ test('no overflow or sparse tallies',()=>{
  assert.throws(()=>T.add(last,1,2))
  for(const d of [[],new Array(16),Array(16).fill(63),Array(16).fill(-1),Array(16).fill('1'),Array(16).fill(0.1)])assert.throws(()=>T.summary(d))
 })
+
+test('a lesson note retains the decision hidden by identical skill exports',()=>{
+ const a=T.sample(),b=T.alternate()
+ assert.equal(T.csv(a,true),T.csv(b,true))
+ assert.deepEqual(T.lesson(a),{groups:[0,4,1,3],size:8,start:'rates',approach:'swap'})
+ assert.deepEqual(T.lesson(b),{groups:[1,3,0,4],size:8,start:'both',approach:'model'})
+ for(const lang of ['en','vi']){
+   const left=T.note(a,true,lang),right=T.note(b,true,lang)
+   assert.notEqual(left,right)
+   assert.ok(left.includes('ferry.html#'+lang+'-rates'))
+   assert.ok(right.includes('ferry.html#'+lang+'-both'))
+   assert.ok(left.includes(lang==='vi'?'3  Cả hai phần':'3  Both parts'))
+   assert.ok(right.includes(lang==='vi'?'1  Chưa đúng phần nào':'1  Neither part'))
+   assert.ok(!right.includes('http'))
+ }
+})
+test('no empty or malformed lesson note and no classroom identity field',()=>{
+ assert.equal(T.lesson(T.blank()),null)
+ assert.throws(()=>T.note(T.blank(),false,'en'))
+ assert.throws(()=>T.note(T.sample(),false,'de'))
+ assert.throws(()=>T.note(T.sample(),'manual','vi'))
+ assert.throws(()=>T.note(Array(16).fill(-1),true,'en'))
+ const hidden=T.sample()
+ hidden.pupil='Ada';hidden.actualName='Ada'
+ for(const lang of ['en','vi']){
+   const plain=T.note(T.sample(),false,lang)
+   assert.equal(T.note(hidden,false,lang),plain)
+   assert.ok(plain.includes(lang==='vi'?'NHẬP THỦ CÔNG':'MANUAL TALLY'))
+   assert.ok(T.note(hidden,true,lang).includes(lang==='vi'?'MÔ PHỎNG':'SIMULATION'))
+   assert.ok(!plain.includes('Ada'))
+ }
+})
+test('all 4,096 three-slip classes route by final evidence, independent of the first round',()=>{
+ for(let n=0;n<4096;n++){
+  const ids=[n%16,(n>>4)%16,n>>8]
+  const d=ids.reduce((v,id)=>T.add(v,Math.floor(id/4),id%4),T.blank())
+  const second=ids.map(x=>x%4),count=x=>second.filter(i=>i===x).length
+  const [none,evidence,rates,both]=[0,1,2,3].map(count)
+  const start=none?'both':both===3?'explain':evidence>rates?'rates':rates>evidence?'evidence':'both'
+  const z=T.lesson(d)
+  assert.deepEqual(z.groups,[none,evidence,rates,both])
+  assert.equal(z.start,start)
+  const note=T.note(d,false,'en')
+  assert.ok(note.includes('ferry.html#en-'+start))
+  assert.deepEqual(note.split('\r\n').slice(4,8).map(v=>parseInt(v,10)),[both,evidence,rates,none])
+  const after=second.reduce((v,id)=>T.add(v,0,id),T.blank())
+  assert.equal(note,T.note(after,false,'en'))
+ }
+})
+test('the proposal and counts work for one learner and for the largest supported group',()=>{
+ for(const [j,expected] of ['model','weight','contrast','extend'].entries()){
+  const d=T.add(T.blank(),3,j)
+  assert.equal(T.lesson(d).approach,expected)
+  assert.ok(!T.note(d,false,'vi').includes('undefined'))
+  const full=d.map(x=>x*999)
+  assert.equal(T.lesson(full).size,999)
+  assert.ok(T.note(full,false,'en').includes('999  '))
+ }
+})

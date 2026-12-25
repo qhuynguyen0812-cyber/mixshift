@@ -85,7 +85,11 @@ Phiếu tách khả năng nhận ra thiếu dữ kiện khỏi việc tính đú
 
 Bấm **Thử lớp mẫu**. Trước khi xem từng phiếu, hãy hỏi lớp xem trong 8 phiếu, có 7 phiếu chọn đúng về dữ kiện và 4 phiếu tính đúng hai tỷ lệ thì ít nhất và nhiều nhất bao nhiêu phiếu đúng cả hai phần.
 
-Bấm **So sánh tám phiếu**. Mỗi cột là một phiếu mô phỏng. Dấu tròn là chọn đúng về dữ kiện. Dấu vuông là tính đúng hai tỷ lệ. Bấm **Lớp B**. Dấu vuông ở phiếu thứ tám chuyển sang phiếu thứ tư, nên phiếu cuối không còn dấu nào. Cả hai lớp vẫn có cùng số lượt đúng và cùng số lượt thay đổi theo từng kỹ năng. Lớp thật chỉ hiển thị số liệu tổng hợp. Tệp CSV lưu riêng từng kỹ năng. Dùng **In** để lưu cả số phiếu đúng đồng thời hai phần.
+Bấm **So sánh tám phiếu**. Mỗi cột là một phiếu mô phỏng. Dấu tròn là chọn đúng về dữ kiện. Dấu vuông là tính đúng hai tỷ lệ. Bấm **Lớp B**. Dấu vuông ở phiếu thứ tám chuyển sang phiếu thứ tư, nên phiếu cuối không còn dấu nào. Cả hai lớp vẫn có cùng số lượt đúng và cùng số lượt thay đổi theo từng kỹ năng. Lớp thật chỉ hiển thị số liệu tổng hợp. Chọn **CSV từng kỹ năng** để lưu tổng và thay đổi của mỗi kỹ năng. Hai lớp cho cùng một bảng. Dùng **In** để lưu cả số phiếu đúng đồng thời hai phần.
+
+Chọn **Tải ghi chú (.txt)** ở từng lớp mẫu. Khi mở lại, giáo viên có số phiếu trong bốn nhóm, gợi ý dạy và một câu hỏi kiểm tra không gợi ý. Với lớp A, cho từng cặp đổi vai giải thích rồi thử phép tính 60/40. Với lớp B, làm mẫu cả hai bước cho cả lớp. Mở bài từ bàn giáo viên hoặc chọn phần tương ứng trên phiếu in. Liên kết chiếu cho học sinh chỉ mang ngôn ngữ và chủ đề.
+
+Có thể đưa hai ghi chú mô phỏng cho một giáo viên khác, che màn hình và hỏi lớp nào cần làm mẫu cả hai bước. Xem họ có nêu được lý do một phiếu chưa đúng phần nào không. Thử lại chỉ với hai tệp CSV riêng từng kỹ năng. Khi đó chưa đủ dữ liệu để chọn lớp. Ghi số kết luận sai riêng với thời gian quyết định. Chưa thử cách này với giáo viên. Giữ riêng dữ liệu lớp thật vì nhóm nhỏ vẫn có thể bị nhận diện.
 
 Có 11 dấu trên 8 phiếu. Nếu mỗi phiếu đã có một dấu thì còn 3 dấu phải ghép vào các phiếu đó. Vì chỉ có 4 dấu vuông, tối đa 4 phiếu có đủ hai dấu. Hai lớp mẫu cho thấy cả hai trường hợp đều có thể xảy ra.
 

@@ -156,3 +156,12 @@ form{margin-top:22px;justify-content:flex-end}
 #extra:hover{color:white;background:#284f44;border-radius:10px}
 #extra:focus-visible{outline-color:white}
 @media print{#extra{display:none}}
+
+.savePlan{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;border-top:1px solid var(--edge);padding-top:17px;margin-top:20px}
+.savePlan>div{flex:1 1 360px}
+.savePlan h3{font-size:17px;line-height:1.3;margin:0}
+#noteHint{color:var(--muted);font-size:15px;margin:4px 0 0;max-width:68ch;text-wrap:pretty}
+#saveNote{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;color:#fff;background:var(--green);border-color:var(--green)}
+#saveNote:hover{background:var(--ink)}
+@media(max-width:540px){#saveNote{width:100%}.savePlan{margin-top:14px;padding-top:14px}}
+@media print{.savePlan{display:none}}
